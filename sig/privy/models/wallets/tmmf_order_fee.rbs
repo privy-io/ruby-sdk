@@ -1,0 +1,15 @@
+module Privy
+  module Models
+    module Wallets
+      type tmmf_order_fee = { amount: String }
+
+      class TmmfOrderFee < Privy::Internal::Type::BaseModel
+        attr_accessor amount: String
+
+        def initialize: (amount: String) -> void
+
+        def to_hash: -> { amount: String }
+      end
+    end
+  end
+end

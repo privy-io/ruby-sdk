@@ -5,6 +5,12 @@ module Privy
         {
           id: String,
           created_at: Time,
+          expected_settlement_date: String?,
+          fee: Privy::Wallets::TmmfOrderFee?,
+          nav_usd: String?,
+          order_type: Privy::Models::Wallets::tmmf_order_type,
+          received: Privy::Wallets::WisdomTreeSettlementFundAmount?,
+          requested: Privy::Wallets::WisdomTreeSettlementDepositAssetAmount,
           status: Privy::Models::Wallets::wallet_action_status,
           type: Privy::Models::Wallets::TmmfDepositActionResponse::type_,
           wallet_id: String,
@@ -17,6 +23,18 @@ module Privy
         attr_accessor id: String
 
         attr_accessor created_at: Time
+
+        attr_accessor expected_settlement_date: String?
+
+        attr_accessor fee: Privy::Wallets::TmmfOrderFee?
+
+        attr_accessor nav_usd: String?
+
+        attr_accessor order_type: Privy::Models::Wallets::tmmf_order_type
+
+        attr_accessor received: Privy::Wallets::WisdomTreeSettlementFundAmount?
+
+        attr_accessor requested: Privy::Wallets::WisdomTreeSettlementDepositAssetAmount
 
         attr_accessor status: Privy::Models::Wallets::wallet_action_status
 
@@ -41,6 +59,12 @@ module Privy
         def initialize: (
           id: String,
           created_at: Time,
+          expected_settlement_date: String?,
+          fee: Privy::Wallets::TmmfOrderFee?,
+          nav_usd: String?,
+          order_type: Privy::Models::Wallets::tmmf_order_type,
+          received: Privy::Wallets::WisdomTreeSettlementFundAmount?,
+          requested: Privy::Wallets::WisdomTreeSettlementDepositAssetAmount,
           status: Privy::Models::Wallets::wallet_action_status,
           type: Privy::Models::Wallets::TmmfDepositActionResponse::type_,
           wallet_id: String,
@@ -52,6 +76,12 @@ module Privy
         def to_hash: -> {
           id: String,
           created_at: Time,
+          expected_settlement_date: String?,
+          fee: Privy::Wallets::TmmfOrderFee?,
+          nav_usd: String?,
+          order_type: Privy::Models::Wallets::tmmf_order_type,
+          received: Privy::Wallets::WisdomTreeSettlementFundAmount?,
+          requested: Privy::Wallets::WisdomTreeSettlementDepositAssetAmount,
           status: Privy::Models::Wallets::wallet_action_status,
           type: Privy::Models::Wallets::TmmfDepositActionResponse::type_,
           wallet_id: String,

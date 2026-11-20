@@ -1,0 +1,17 @@
+module Privy
+  module Models
+    module Wallets
+      type tmmf_fund_yield = { date: String, value: String }
+
+      class TmmfFundYield < Privy::Internal::Type::BaseModel
+        attr_accessor date: String
+
+        attr_accessor value: String
+
+        def initialize: (date: String, value: String) -> void
+
+        def to_hash: -> { date: String, value: String }
+      end
+    end
+  end
+end

@@ -10,27 +10,6 @@ module Privy
         #   @return [String, nil]
         required :caip2, String, nil?: true
 
-        # @!attribute order_type
-        #   How a tMMF order fills: `secondary` from the provider pool in minutes, or
-        #   `primary` at the next NAV strike.
-        #
-        #   @return [Symbol, Privy::Models::Wallets::TmmfOrderType, nil]
-        required :order_type, enum: -> { Privy::Wallets::TmmfOrderType }, nil?: true
-
-        # @!attribute received
-        #   What a tMMF order receives: fund shares for a deposit, the withdraw asset for a
-        #   withdrawal.
-        #
-        #   @return [Privy::Models::Wallets::WisdomTreeSettlementFundAmount, Privy::Models::Wallets::WisdomTreeSettlementWithdrawAssetAmount, nil]
-        required :received, union: -> { Privy::Wallets::WisdomTreeSettlementReceivedAmount }, nil?: true
-
-        # @!attribute requested
-        #   What a tMMF order sends: the deposit asset for a deposit, fund shares for a
-        #   withdrawal.
-        #
-        #   @return [Privy::Models::Wallets::WisdomTreeSettlementDepositAssetAmount, Privy::Models::Wallets::WisdomTreeSettlementFundAmount, nil]
-        required :requested, union: -> { Privy::Wallets::WisdomTreeSettlementRequestedAmount }, nil?: true
-
         # @!attribute settlement_transaction_hash
         #   The transaction that delivered the received asset. Null until Privy verifies the
         #   settlement.
@@ -55,7 +34,7 @@ module Privy
         #   @return [Privy::Models::Wallets::FailureReason, nil]
         optional :failure_reason, -> { Privy::Wallets::FailureReason }
 
-        # @!method initialize(caip2:, order_type:, received:, requested:, settlement_transaction_hash:, status:, type:, failure_reason: nil)
+        # @!method initialize(caip2:, settlement_transaction_hash:, status:, type:, failure_reason: nil)
         #   Some parameter documentations has been truncated, see
         #   {Privy::Models::Wallets::WisdomTreeSettlementWalletActionStep} for more details.
         #
@@ -63,12 +42,6 @@ module Privy
         #   fund (tMMF) order by WisdomTree.
         #
         #   @param caip2 [String, nil] CAIP-2 identifier of the chain the order trades on.
-        #
-        #   @param order_type [Symbol, Privy::Models::Wallets::TmmfOrderType, nil] How a tMMF order fills: `secondary` from the provider pool in minutes, or `prima
-        #
-        #   @param received [Privy::Models::Wallets::WisdomTreeSettlementFundAmount, Privy::Models::Wallets::WisdomTreeSettlementWithdrawAssetAmount, nil] What a tMMF order receives: fund shares for a deposit, the withdraw asset for a
-        #
-        #   @param requested [Privy::Models::Wallets::WisdomTreeSettlementDepositAssetAmount, Privy::Models::Wallets::WisdomTreeSettlementFundAmount, nil] What a tMMF order sends: the deposit asset for a deposit, fund shares for a with
         #
         #   @param settlement_transaction_hash [String, nil] The transaction that delivered the received asset. Null until Privy verifies the
         #

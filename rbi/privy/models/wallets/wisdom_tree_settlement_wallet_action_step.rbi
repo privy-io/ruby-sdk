@@ -16,33 +16,6 @@ module Privy
         sig { returns(T.nilable(String)) }
         attr_accessor :caip2
 
-        # How a tMMF order fills: `secondary` from the provider pool in minutes, or
-        # `primary` at the next NAV strike.
-        sig { returns(T.nilable(Privy::Wallets::TmmfOrderType::TaggedSymbol)) }
-        attr_accessor :order_type
-
-        # What a tMMF order receives: fund shares for a deposit, the withdraw asset for a
-        # withdrawal.
-        sig do
-          returns(
-            T.nilable(
-              Privy::Wallets::WisdomTreeSettlementReceivedAmount::Variants
-            )
-          )
-        end
-        attr_accessor :received
-
-        # What a tMMF order sends: the deposit asset for a deposit, fund shares for a
-        # withdrawal.
-        sig do
-          returns(
-            T.nilable(
-              Privy::Wallets::WisdomTreeSettlementRequestedAmount::Variants
-            )
-          )
-        end
-        attr_accessor :requested
-
         # The transaction that delivered the received asset. Null until Privy verifies the
         # settlement.
         sig { returns(T.nilable(String)) }
@@ -77,21 +50,6 @@ module Privy
         sig do
           params(
             caip2: T.nilable(String),
-            order_type: T.nilable(Privy::Wallets::TmmfOrderType::OrSymbol),
-            received:
-              T.nilable(
-                T.any(
-                  Privy::Wallets::WisdomTreeSettlementFundAmount::OrHash,
-                  Privy::Wallets::WisdomTreeSettlementWithdrawAssetAmount::OrHash
-                )
-              ),
-            requested:
-              T.nilable(
-                T.any(
-                  Privy::Wallets::WisdomTreeSettlementDepositAssetAmount::OrHash,
-                  Privy::Wallets::WisdomTreeSettlementFundAmount::OrHash
-                )
-              ),
             settlement_transaction_hash: T.nilable(String),
             status:
               T.any(
@@ -106,15 +64,6 @@ module Privy
         def self.new(
           # CAIP-2 identifier of the chain the order trades on.
           caip2:,
-          # How a tMMF order fills: `secondary` from the provider pool in minutes, or
-          # `primary` at the next NAV strike.
-          order_type:,
-          # What a tMMF order receives: fund shares for a deposit, the withdraw asset for a
-          # withdrawal.
-          received:,
-          # What a tMMF order sends: the deposit asset for a deposit, fund shares for a
-          # withdrawal.
-          requested:,
           # The transaction that delivered the received asset. Null until Privy verifies the
           # settlement.
           settlement_transaction_hash:,
@@ -130,16 +79,6 @@ module Privy
           override.returns(
             {
               caip2: T.nilable(String),
-              order_type:
-                T.nilable(Privy::Wallets::TmmfOrderType::TaggedSymbol),
-              received:
-                T.nilable(
-                  Privy::Wallets::WisdomTreeSettlementReceivedAmount::Variants
-                ),
-              requested:
-                T.nilable(
-                  Privy::Wallets::WisdomTreeSettlementRequestedAmount::Variants
-                ),
               settlement_transaction_hash: T.nilable(String),
               status:
                 Privy::Wallets::WisdomTreeSettlementWalletActionStepStatus::Variants,

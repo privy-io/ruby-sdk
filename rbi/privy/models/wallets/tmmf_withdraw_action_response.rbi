@@ -20,6 +20,60 @@ module Privy
         sig { returns(Time) }
         attr_accessor :created_at
 
+        # When the provider expects the order to settle, as an ISO 8601 date-time (e.g.
+        # `2026-11-05T21:00:00Z`), or null until it reports one.
+        sig { returns(T.nilable(String)) }
+        attr_accessor :expected_settlement_date
+
+        # The provider's fees for a tMMF order, in the currency it settles in: the deposit
+        # asset for a deposit, the withdraw asset for a withdrawal.
+        sig { returns(T.nilable(Privy::Wallets::TmmfOrderFee)) }
+        attr_reader :fee
+
+        sig do
+          params(fee: T.nilable(Privy::Wallets::TmmfOrderFee::OrHash)).void
+        end
+        attr_writer :fee
+
+        # NAV per share in USD the provider reports for the order, as a decimal string
+        # (e.g. `1.0005`), or null until it reports one.
+        sig { returns(T.nilable(String)) }
+        attr_accessor :nav_usd
+
+        # How a tMMF order fills: `secondary` from the provider pool in minutes, or
+        # `primary` at the next NAV strike.
+        sig { returns(Privy::Wallets::TmmfOrderType::TaggedSymbol) }
+        attr_accessor :order_type
+
+        # An amount of the currency a tMMF withdrawal receives.
+        sig do
+          returns(
+            T.nilable(Privy::Wallets::WisdomTreeSettlementWithdrawAssetAmount)
+          )
+        end
+        attr_reader :received
+
+        sig do
+          params(
+            received:
+              T.nilable(
+                Privy::Wallets::WisdomTreeSettlementWithdrawAssetAmount::OrHash
+              )
+          ).void
+        end
+        attr_writer :received
+
+        # An amount of fund shares a tMMF order sends or receives.
+        sig { returns(Privy::Wallets::WisdomTreeSettlementFundAmount) }
+        attr_reader :requested
+
+        sig do
+          params(
+            requested: Privy::Wallets::WisdomTreeSettlementFundAmount::OrHash
+          ).void
+        end
+        attr_writer :requested
+
         # Status of a wallet action.
         sig { returns(Privy::Wallets::WalletActionStatus::TaggedSymbol) }
         attr_accessor :status
@@ -80,6 +134,15 @@ module Privy
           params(
             id: String,
             created_at: Time,
+            expected_settlement_date: T.nilable(String),
+            fee: T.nilable(Privy::Wallets::TmmfOrderFee::OrHash),
+            nav_usd: T.nilable(String),
+            order_type: Privy::Wallets::TmmfOrderType::OrSymbol,
+            received:
+              T.nilable(
+                Privy::Wallets::WisdomTreeSettlementWithdrawAssetAmount::OrHash
+              ),
+            requested: Privy::Wallets::WisdomTreeSettlementFundAmount::OrHash,
             status: Privy::Wallets::WalletActionStatus::OrSymbol,
             type: Privy::Wallets::TmmfWithdrawActionResponse::Type::OrSymbol,
             wallet_id: String,
@@ -105,6 +168,22 @@ module Privy
           id:,
           # ISO 8601 timestamp of when the wallet action was created.
           created_at:,
+          # When the provider expects the order to settle, as an ISO 8601 date-time (e.g.
+          # `2026-11-05T21:00:00Z`), or null until it reports one.
+          expected_settlement_date:,
+          # The provider's fees for a tMMF order, in the currency it settles in: the deposit
+          # asset for a deposit, the withdraw asset for a withdrawal.
+          fee:,
+          # NAV per share in USD the provider reports for the order, as a decimal string
+          # (e.g. `1.0005`), or null until it reports one.
+          nav_usd:,
+          # How a tMMF order fills: `secondary` from the provider pool in minutes, or
+          # `primary` at the next NAV strike.
+          order_type:,
+          # An amount of the currency a tMMF withdrawal receives.
+          received:,
+          # An amount of fund shares a tMMF order sends or receives.
+          requested:,
           # Status of a wallet action.
           status:,
           type:,
@@ -124,6 +203,15 @@ module Privy
             {
               id: String,
               created_at: Time,
+              expected_settlement_date: T.nilable(String),
+              fee: T.nilable(Privy::Wallets::TmmfOrderFee),
+              nav_usd: T.nilable(String),
+              order_type: Privy::Wallets::TmmfOrderType::TaggedSymbol,
+              received:
+                T.nilable(
+                  Privy::Wallets::WisdomTreeSettlementWithdrawAssetAmount
+                ),
+              requested: Privy::Wallets::WisdomTreeSettlementFundAmount,
               status: Privy::Wallets::WalletActionStatus::TaggedSymbol,
               type:
                 Privy::Wallets::TmmfWithdrawActionResponse::Type::TaggedSymbol,
