@@ -41,7 +41,7 @@ module Privy
       # System attributes, including current unix timestamp (in seconds).
       variant :system, -> { Privy::SystemCondition }
 
-      # TRON transaction fields for TransferContract and TriggerSmartContract transaction types.
+      # Policy condition evaluated against decoded TRON transaction fields.
       variant :tron_transaction, -> { Privy::TronTransactionCondition }
 
       # Decoded calldata from a TRON TriggerSmartContract interaction.

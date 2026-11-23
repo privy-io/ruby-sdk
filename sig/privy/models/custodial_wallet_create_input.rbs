@@ -7,6 +7,7 @@ module Privy
         provider_user_id: String,
         additional_signers: Privy::Models::additional_signer_input,
         owner: Privy::Models::owner_input?,
+        owner_id: String?,
         policy_ids: Privy::Models::policy_input
       }
 
@@ -25,6 +26,8 @@ module Privy
 
       attr_accessor owner: Privy::Models::owner_input?
 
+      attr_accessor owner_id: String?
+
       attr_reader policy_ids: Privy::Models::policy_input?
 
       def policy_ids=: (
@@ -37,6 +40,7 @@ module Privy
         provider_user_id: String,
         ?additional_signers: Privy::Models::additional_signer_input,
         ?owner: Privy::Models::owner_input?,
+        ?owner_id: String?,
         ?policy_ids: Privy::Models::policy_input
       ) -> void
 
@@ -46,6 +50,7 @@ module Privy
         provider_user_id: String,
         additional_signers: Privy::Models::additional_signer_input,
         owner: Privy::Models::owner_input?,
+        owner_id: String?,
         policy_ids: Privy::Models::policy_input
       }
     end

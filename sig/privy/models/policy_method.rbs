@@ -8,6 +8,7 @@ module Privy
       | :personal_sign
       | :eth_sign7702Authorization
       | :wallet_sendCalls
+      | :secp256k1_sign
       | :signTransaction
       | :signAndSendTransaction
       | :signMessage
@@ -23,9 +24,12 @@ module Privy
       | :earn_incentive_claim
       | :transfer
       | :*
+      | String
 
     module PolicyMethod
-      extend Privy::Internal::Type::Enum
+      extend Privy::Internal::Type::Union
+
+      def self?.variants: -> ::Array[Privy::Models::policy_method]
 
       ETH_SEND_TRANSACTION: :eth_sendTransaction
       ETH_SIGN_TRANSACTION: :eth_signTransaction
@@ -34,6 +38,7 @@ module Privy
       PERSONAL_SIGN: :personal_sign
       ETH_SIGN7702_AUTHORIZATION: :eth_sign7702Authorization
       WALLET_SEND_CALLS: :wallet_sendCalls
+      SECP256K1_SIGN: :secp256k1_sign
       SIGN_TRANSACTION: :signTransaction
       SIGN_AND_SEND_TRANSACTION: :signAndSendTransaction
       SIGN_MESSAGE: :signMessage
@@ -49,8 +54,6 @@ module Privy
       EARN_INCENTIVE_CLAIM: :earn_incentive_claim
       TRANSFER: :transfer
       STAR: :*
-
-      def self?.values: -> ::Array[Privy::Models::policy_method]
     end
   end
 end

@@ -41,6 +41,11 @@ module Privy
       end
       attr_accessor :owner
 
+      # The key quorum ID to set as the owner of the resource. If you provide this, do
+      # not specify an owner.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :owner_id
+
       # An optional list of up to one policy ID to enforce on the wallet.
       sig { returns(T.nilable(T::Array[String])) }
       attr_reader :policy_ids
@@ -63,6 +68,7 @@ module Privy
                 Privy::OwnerInputPublicKey::OrHash
               )
             ),
+          owner_id: T.nilable(String),
           policy_ids: T::Array[String]
         ).returns(T.attached_class)
       end
@@ -79,6 +85,9 @@ module Privy
         # The owner of the resource, specified as a Privy user ID, a P-256 public key, or
         # null to remove the current owner.
         owner: nil,
+        # The key quorum ID to set as the owner of the resource. If you provide this, do
+        # not specify an owner.
+        owner_id: nil,
         # An optional list of up to one policy ID to enforce on the wallet.
         policy_ids: nil
       )
@@ -95,6 +104,7 @@ module Privy
               T.nilable(
                 T.any(Privy::OwnerInputUser, Privy::OwnerInputPublicKey)
               ),
+            owner_id: T.nilable(String),
             policy_ids: T::Array[String]
           }
         )

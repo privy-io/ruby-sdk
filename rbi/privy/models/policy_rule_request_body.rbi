@@ -42,7 +42,7 @@ module Privy
       attr_accessor :conditions
 
       # Method the rule applies to.
-      sig { returns(Privy::PolicyMethod::OrSymbol) }
+      sig { returns(T.any(Privy::PolicyMethod::OrSymbol, String)) }
       attr_accessor :method_
 
       sig { returns(String) }
@@ -76,7 +76,7 @@ module Privy
                 Privy::MessageSigningCondition::OrHash
               )
             ],
-          method_: Privy::PolicyMethod::OrSymbol,
+          method_: T.any(Privy::PolicyMethod::OrSymbol, String),
           name: String
         ).returns(T.attached_class)
       end
@@ -118,7 +118,7 @@ module Privy
                   Privy::MessageSigningCondition
                 )
               ],
-            method_: Privy::PolicyMethod::OrSymbol,
+            method_: T.any(Privy::PolicyMethod::OrSymbol, String),
             name: String
           }
         )

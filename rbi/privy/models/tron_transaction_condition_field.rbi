@@ -2,10 +2,23 @@
 
 module Privy
   module Models
-    # Supported TRON transaction fields for TransferContract and TriggerSmartContract
-    # in format "TransactionType.field_name".
+    # Supported TRON transaction field paths for policy conditions, in
+    # "TransactionType.field_name" format.
     module TronTransactionConditionField
-      extend Privy::Internal::Type::Enum
+      extend Privy::Internal::Type::Union
+
+      Variants =
+        T.type_alias do
+          T.any(Privy::TronTransactionConditionField::TaggedSymbol, String)
+        end
+
+      sig do
+        override.returns(
+          T::Array[Privy::TronTransactionConditionField::Variants]
+        )
+      end
+      def self.variants
+      end
 
       TaggedSymbol =
         T.type_alias { T.all(Symbol, Privy::TronTransactionConditionField) }
@@ -41,14 +54,36 @@ module Privy
           :"TriggerSmartContract.call_token_value",
           Privy::TronTransactionConditionField::TaggedSymbol
         )
-
-      sig do
-        override.returns(
-          T::Array[Privy::TronTransactionConditionField::TaggedSymbol]
+      DELEGATE_RESOURCE_CONTRACT_RECEIVER_ADDRESS =
+        T.let(
+          :"DelegateResourceContract.receiver_address",
+          Privy::TronTransactionConditionField::TaggedSymbol
         )
-      end
-      def self.values
-      end
+      DELEGATE_RESOURCE_CONTRACT_BALANCE =
+        T.let(
+          :"DelegateResourceContract.balance",
+          Privy::TronTransactionConditionField::TaggedSymbol
+        )
+      DELEGATE_RESOURCE_CONTRACT_RESOURCE =
+        T.let(
+          :"DelegateResourceContract.resource",
+          Privy::TronTransactionConditionField::TaggedSymbol
+        )
+      UN_DELEGATE_RESOURCE_CONTRACT_RECEIVER_ADDRESS =
+        T.let(
+          :"UnDelegateResourceContract.receiver_address",
+          Privy::TronTransactionConditionField::TaggedSymbol
+        )
+      UN_DELEGATE_RESOURCE_CONTRACT_BALANCE =
+        T.let(
+          :"UnDelegateResourceContract.balance",
+          Privy::TronTransactionConditionField::TaggedSymbol
+        )
+      UN_DELEGATE_RESOURCE_CONTRACT_RESOURCE =
+        T.let(
+          :"UnDelegateResourceContract.resource",
+          Privy::TronTransactionConditionField::TaggedSymbol
+        )
     end
   end
 end

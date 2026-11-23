@@ -8,9 +8,11 @@ module Privy
           T.any(Privy::TronTransactionCondition, Privy::Internal::AnyHash)
         end
 
-      # Supported TRON transaction fields for TransferContract and TriggerSmartContract
-      # in format "TransactionType.field_name".
-      sig { returns(Privy::TronTransactionConditionField::OrSymbol) }
+      # Supported TRON transaction field paths for policy conditions, in
+      # "TransactionType.field_name" format.
+      sig do
+        returns(T.any(Privy::TronTransactionConditionField::OrSymbol, String))
+      end
       attr_accessor :field
 
       sig { returns(Privy::TronTransactionCondition::FieldSource::OrSymbol) }
@@ -25,19 +27,18 @@ module Privy
       sig { returns(Privy::ConditionValue::Variants) }
       attr_accessor :value
 
-      # TRON transaction fields for TransferContract and TriggerSmartContract
-      # transaction types.
+      # Policy condition evaluated against decoded TRON transaction fields.
       sig do
         params(
-          field: Privy::TronTransactionConditionField::OrSymbol,
+          field: T.any(Privy::TronTransactionConditionField::OrSymbol, String),
           field_source: Privy::TronTransactionCondition::FieldSource::OrSymbol,
           operator: Privy::ConditionOperator::OrSymbol,
           value: Privy::ConditionValue::Variants
         ).returns(T.attached_class)
       end
       def self.new(
-        # Supported TRON transaction fields for TransferContract and TriggerSmartContract
-        # in format "TransactionType.field_name".
+        # Supported TRON transaction field paths for policy conditions, in
+        # "TransactionType.field_name" format.
         field:,
         field_source:,
         # Operator to use for policy conditions.
@@ -51,7 +52,8 @@ module Privy
       sig do
         override.returns(
           {
-            field: Privy::TronTransactionConditionField::OrSymbol,
+            field:
+              T.any(Privy::TronTransactionConditionField::OrSymbol, String),
             field_source:
               Privy::TronTransactionCondition::FieldSource::OrSymbol,
             operator: Privy::ConditionOperator::OrSymbol,

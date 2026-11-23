@@ -122,7 +122,7 @@ module Privy
                 Privy::MessageSigningCondition::OrHash
               )
             ],
-          method_: Privy::PolicyMethod::OrSymbol,
+          method_: T.any(Privy::PolicyMethod::OrSymbol, String),
           name: String,
           privy_request_expiry: String,
           request_options: Privy::RequestOptions::OrHash
@@ -548,7 +548,7 @@ module Privy
                 Privy::MessageSigningCondition::OrHash
               )
             ],
-          method_: Privy::PolicyMethod::OrSymbol,
+          method_: T.any(Privy::PolicyMethod::OrSymbol, String),
           name: String,
           privy_request_expiry: String,
           request_options: Privy::RequestOptions::OrHash

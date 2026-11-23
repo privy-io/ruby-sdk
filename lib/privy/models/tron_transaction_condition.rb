@@ -4,11 +4,11 @@ module Privy
   module Models
     class TronTransactionCondition < Privy::Internal::Type::BaseModel
       # @!attribute field
-      #   Supported TRON transaction fields for TransferContract and TriggerSmartContract
-      #   in format "TransactionType.field_name".
+      #   Supported TRON transaction field paths for policy conditions, in
+      #   "TransactionType.field_name" format.
       #
-      #   @return [Symbol, Privy::Models::TronTransactionConditionField]
-      required :field, enum: -> { Privy::TronTransactionConditionField }
+      #   @return [Symbol, String, Privy::Models::TronTransactionConditionField]
+      required :field, union: -> { Privy::TronTransactionConditionField }
 
       # @!attribute field_source
       #
@@ -32,10 +32,9 @@ module Privy
       #   Some parameter documentations has been truncated, see
       #   {Privy::Models::TronTransactionCondition} for more details.
       #
-      #   TRON transaction fields for TransferContract and TriggerSmartContract
-      #   transaction types.
+      #   Policy condition evaluated against decoded TRON transaction fields.
       #
-      #   @param field [Symbol, Privy::Models::TronTransactionConditionField] Supported TRON transaction fields for TransferContract and TriggerSmartContract
+      #   @param field [Symbol, String, Privy::Models::TronTransactionConditionField] Supported TRON transaction field paths for policy conditions, in "TransactionTyp
       #
       #   @param field_source [Symbol, Privy::Models::TronTransactionCondition::FieldSource]
       #
