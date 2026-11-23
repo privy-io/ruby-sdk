@@ -7,8 +7,8 @@ module Privy
       #   The number of keys that must sign for an action to be valid. Must be less than
       #   or equal to total number of key quorum members.
       #
-      #   @return [Float, nil]
-      optional :authorization_threshold, Float
+      #   @return [Integer, nil]
+      optional :authorization_threshold, Integer
 
       # @!attribute display_name
       #
@@ -46,7 +46,7 @@ module Privy
       #   Request input for creating a key quorum. At least one of `user_ids`,
       #   `public_keys`, or `key_quorum_ids` is required.
       #
-      #   @param authorization_threshold [Float] The number of keys that must sign for an action to be valid. Must be less than o
+      #   @param authorization_threshold [Integer] The number of keys that must sign for an action to be valid. Must be less than o
       #
       #   @param display_name [String]
       #

@@ -507,7 +507,7 @@ module Privy
       #
       # @param key_quorum_id [String] Path param: ID of the key quorum.
       #
-      # @param authorization_threshold [Float] Body param: The number of keys that must sign for an action to be valid. Must be
+      # @param authorization_threshold [Integer] Body param: The number of keys that must sign for an action to be valid. Must be
       #
       # @param display_name [String] Body param
       #

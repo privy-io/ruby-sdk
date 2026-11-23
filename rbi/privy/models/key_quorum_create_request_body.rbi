@@ -10,10 +10,10 @@ module Privy
 
       # The number of keys that must sign for an action to be valid. Must be less than
       # or equal to total number of key quorum members.
-      sig { returns(T.nilable(Float)) }
+      sig { returns(T.nilable(Integer)) }
       attr_reader :authorization_threshold
 
-      sig { params(authorization_threshold: Float).void }
+      sig { params(authorization_threshold: Integer).void }
       attr_writer :authorization_threshold
 
       sig { returns(T.nilable(String)) }
@@ -53,7 +53,7 @@ module Privy
       # `public_keys`, or `key_quorum_ids` is required.
       sig do
         params(
-          authorization_threshold: Float,
+          authorization_threshold: Integer,
           display_name: String,
           key_quorum_ids: T::Array[String],
           public_keys: T::Array[String],
@@ -83,7 +83,7 @@ module Privy
       sig do
         override.returns(
           {
-            authorization_threshold: Float,
+            authorization_threshold: Integer,
             display_name: String,
             key_quorum_ids: T::Array[String],
             public_keys: T::Array[String],

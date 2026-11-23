@@ -11,7 +11,7 @@ module Privy
       #
       # @overload create(authorization_threshold: nil, display_name: nil, key_quorum_ids: nil, public_keys: nil, user_ids: nil, request_options: {})
       #
-      # @param authorization_threshold [Float] The number of keys that must sign for an action to be valid. Must be less than o
+      # @param authorization_threshold [Integer] The number of keys that must sign for an action to be valid. Must be less than o
       #
       # @param display_name [String]
       #
@@ -46,7 +46,7 @@ module Privy
       #
       # @param key_quorum_id [String] Path param: A unique identifier for a key quorum.
       #
-      # @param authorization_threshold [Float] Body param: The number of keys that must sign for an action to be valid. Must be
+      # @param authorization_threshold [Integer] Body param: The number of keys that must sign for an action to be valid. Must be
       #
       # @param display_name [String] Body param
       #

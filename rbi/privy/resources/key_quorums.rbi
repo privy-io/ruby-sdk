@@ -7,7 +7,7 @@ module Privy
       # Create a new key quorum.
       sig do
         params(
-          authorization_threshold: Float,
+          authorization_threshold: Integer,
           display_name: String,
           key_quorum_ids: T::Array[String],
           public_keys: T::Array[String],
@@ -40,7 +40,7 @@ module Privy
       sig do
         params(
           key_quorum_id: String,
-          authorization_threshold: Float,
+          authorization_threshold: Integer,
           display_name: String,
           key_quorum_ids: T::Array[String],
           public_keys: T::Array[String],

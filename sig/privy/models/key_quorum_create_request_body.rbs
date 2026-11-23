@@ -2,7 +2,7 @@ module Privy
   module Models
     type key_quorum_create_request_body =
       {
-        authorization_threshold: Float,
+        authorization_threshold: Integer,
         display_name: String,
         key_quorum_ids: ::Array[String],
         public_keys: ::Array[String],
@@ -10,9 +10,9 @@ module Privy
       }
 
     class KeyQuorumCreateRequestBody < Privy::Internal::Type::BaseModel
-      attr_reader authorization_threshold: Float?
+      attr_reader authorization_threshold: Integer?
 
-      def authorization_threshold=: (Float) -> Float
+      def authorization_threshold=: (Integer) -> Integer
 
       attr_reader display_name: String?
 
@@ -31,7 +31,7 @@ module Privy
       def user_ids=: (::Array[String]) -> ::Array[String]
 
       def initialize: (
-        ?authorization_threshold: Float,
+        ?authorization_threshold: Integer,
         ?display_name: String,
         ?key_quorum_ids: ::Array[String],
         ?public_keys: ::Array[String],
@@ -39,7 +39,7 @@ module Privy
       ) -> void
 
       def to_hash: -> {
-        authorization_threshold: Float,
+        authorization_threshold: Integer,
         display_name: String,
         key_quorum_ids: ::Array[String],
         public_keys: ::Array[String],

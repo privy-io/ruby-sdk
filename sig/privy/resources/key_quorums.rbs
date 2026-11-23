@@ -2,7 +2,7 @@ module Privy
   module Resources
     class KeyQuorums
       def create: (
-        ?authorization_threshold: Float,
+        ?authorization_threshold: Integer,
         ?display_name: String,
         ?key_quorum_ids: ::Array[String],
         ?public_keys: ::Array[String],
@@ -12,7 +12,7 @@ module Privy
 
       def update: (
         String key_quorum_id,
-        ?authorization_threshold: Float,
+        ?authorization_threshold: Integer,
         ?display_name: String,
         ?key_quorum_ids: ::Array[String],
         ?public_keys: ::Array[String],
