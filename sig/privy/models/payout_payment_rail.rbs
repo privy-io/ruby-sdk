@@ -1,10 +1,20 @@
 module Privy
   module Models
     type payout_payment_rail =
-      :ach | :ach_same_day | :wire | :fednow | :sepa | :faster_payments | :pix
+      :ach
+      | :ach_same_day
+      | :wire
+      | :fednow
+      | :sepa
+      | :faster_payments
+      | :pix
+      | :spei
+      | String
 
     module PayoutPaymentRail
-      extend Privy::Internal::Type::Enum
+      extend Privy::Internal::Type::Union
+
+      def self?.variants: -> ::Array[Privy::Models::payout_payment_rail]
 
       ACH: :ach
       ACH_SAME_DAY: :ach_same_day
@@ -13,8 +23,7 @@ module Privy
       SEPA: :sepa
       FASTER_PAYMENTS: :faster_payments
       PIX: :pix
-
-      def self?.values: -> ::Array[Privy::Models::payout_payment_rail]
+      SPEI: :spei
     end
   end
 end

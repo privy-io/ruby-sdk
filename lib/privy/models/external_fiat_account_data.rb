@@ -23,8 +23,11 @@ module Privy
       # SWIFT bank account data for an external fiat account. Pays out over wire. The beneficiary address is required for SWIFT and is supplied as the request's top-level `address`.
       variant :swift, -> { Privy::ExternalFiatAccountSwiftData }
 
+      # Mexican CLABE account data for SPEI payouts.
+      variant :clabe, -> { Privy::ExternalFiatAccountClabeData }
+
       # @!method self.variants
-      #   @return [Array(Privy::Models::ExternalFiatAccountUsData, Privy::Models::ExternalFiatAccountGBData, Privy::Models::ExternalFiatAccountPixData, Privy::Models::ExternalFiatAccountIbanData, Privy::Models::ExternalFiatAccountSwiftData)]
+      #   @return [Array(Privy::Models::ExternalFiatAccountUsData, Privy::Models::ExternalFiatAccountGBData, Privy::Models::ExternalFiatAccountPixData, Privy::Models::ExternalFiatAccountIbanData, Privy::Models::ExternalFiatAccountSwiftData, Privy::Models::ExternalFiatAccountClabeData)]
     end
   end
 end

@@ -18,6 +18,11 @@ module Privy
         sig { returns(String) }
         attr_accessor :fund
 
+        # The fund's total assets under management in USD, as a decimal string. Null
+        # without a chain, or when the provider reports none.
+        sig { returns(T.nilable(String)) }
+        attr_accessor :fund_assets_usd
+
         # Expense ratio before fee waivers as a decimal, or null without one or when the
         # provider call fails.
         sig { returns(T.nilable(String)) }
@@ -63,12 +68,24 @@ module Privy
         end
         attr_writer :seven_day_yield
 
+        # The provider's trade terms for the fund on a chain, for each market.
+        sig { returns(T.nilable(Privy::Wallets::TmmfFundTradeTerms)) }
+        attr_reader :trade_terms
+
+        sig do
+          params(
+            trade_terms: T.nilable(Privy::Wallets::TmmfFundTradeTerms::OrHash)
+          ).void
+        end
+        attr_writer :trade_terms
+
         # A tMMF fund's latest NAV, yields, and expense ratios. Fields read from the
         # provider are null when that call fails.
         sig do
           params(
             expense_ratio: T.nilable(String),
             fund: String,
+            fund_assets_usd: T.nilable(String),
             gross_expense_ratio: T.nilable(String),
             minimum_order_usd: String,
             nav_date: T.nilable(String),
@@ -76,7 +93,8 @@ module Privy
             provider: T.any(Privy::Wallets::TmmfProvider::OrSymbol, String),
             seven_day_effective_yield:
               T.nilable(Privy::Wallets::TmmfFundYield::OrHash),
-            seven_day_yield: T.nilable(Privy::Wallets::TmmfFundYield::OrHash)
+            seven_day_yield: T.nilable(Privy::Wallets::TmmfFundYield::OrHash),
+            trade_terms: T.nilable(Privy::Wallets::TmmfFundTradeTerms::OrHash)
           ).returns(T.attached_class)
         end
         def self.new(
@@ -85,6 +103,9 @@ module Privy
           expense_ratio:,
           # Fund ticker, e.g. "WTGXX". Case-insensitive.
           fund:,
+          # The fund's total assets under management in USD, as a decimal string. Null
+          # without a chain, or when the provider reports none.
+          fund_assets_usd:,
           # Expense ratio before fee waivers as a decimal, or null without one or when the
           # provider call fails.
           gross_expense_ratio:,
@@ -100,7 +121,9 @@ module Privy
           # A yield the provider published for a fund, and its date.
           seven_day_effective_yield:,
           # A yield the provider published for a fund, and its date.
-          seven_day_yield:
+          seven_day_yield:,
+          # The provider's trade terms for the fund on a chain, for each market.
+          trade_terms:
         )
         end
 
@@ -109,6 +132,7 @@ module Privy
             {
               expense_ratio: T.nilable(String),
               fund: String,
+              fund_assets_usd: T.nilable(String),
               gross_expense_ratio: T.nilable(String),
               minimum_order_usd: String,
               nav_date: T.nilable(String),
@@ -116,7 +140,8 @@ module Privy
               provider: T.any(Privy::Wallets::TmmfProvider::OrSymbol, String),
               seven_day_effective_yield:
                 T.nilable(Privy::Wallets::TmmfFundYield),
-              seven_day_yield: T.nilable(Privy::Wallets::TmmfFundYield)
+              seven_day_yield: T.nilable(Privy::Wallets::TmmfFundYield),
+              trade_terms: T.nilable(Privy::Wallets::TmmfFundTradeTerms)
             }
           )
         end

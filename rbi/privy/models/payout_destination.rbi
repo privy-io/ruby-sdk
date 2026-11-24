@@ -14,17 +14,23 @@ module Privy
 
       # A fiat payment rail a payout can settle over. `ach` is a standard ACH credit to
       # the destination account.
-      sig { returns(T.nilable(Privy::PayoutPaymentRail::OrSymbol)) }
+      sig do
+        returns(T.nilable(T.any(Privy::PayoutPaymentRail::OrSymbol, String)))
+      end
       attr_reader :payment_rail
 
-      sig { params(payment_rail: Privy::PayoutPaymentRail::OrSymbol).void }
+      sig do
+        params(
+          payment_rail: T.any(Privy::PayoutPaymentRail::OrSymbol, String)
+        ).void
+      end
       attr_writer :payment_rail
 
       # The destination bank account for a payout.
       sig do
         params(
           fiat_account_id: String,
-          payment_rail: Privy::PayoutPaymentRail::OrSymbol
+          payment_rail: T.any(Privy::PayoutPaymentRail::OrSymbol, String)
         ).returns(T.attached_class)
       end
       def self.new(
@@ -40,7 +46,7 @@ module Privy
         override.returns(
           {
             fiat_account_id: String,
-            payment_rail: Privy::PayoutPaymentRail::OrSymbol
+            payment_rail: T.any(Privy::PayoutPaymentRail::OrSymbol, String)
           }
         )
       end

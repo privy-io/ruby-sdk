@@ -1,0 +1,27 @@
+module Privy
+  module Models
+    module Wallets
+      type tmmf_fund_trade_terms =
+        {
+          primary: Privy::Wallets::TmmfMarketTradeTerms,
+          secondary: Privy::Wallets::TmmfMarketTradeTerms
+        }
+
+      class TmmfFundTradeTerms < Privy::Internal::Type::BaseModel
+        attr_accessor primary: Privy::Wallets::TmmfMarketTradeTerms
+
+        attr_accessor secondary: Privy::Wallets::TmmfMarketTradeTerms
+
+        def initialize: (
+          primary: Privy::Wallets::TmmfMarketTradeTerms,
+          secondary: Privy::Wallets::TmmfMarketTradeTerms
+        ) -> void
+
+        def to_hash: -> {
+          primary: Privy::Wallets::TmmfMarketTradeTerms,
+          secondary: Privy::Wallets::TmmfMarketTradeTerms
+        }
+      end
+    end
+  end
+end

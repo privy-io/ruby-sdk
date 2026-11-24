@@ -1,0 +1,27 @@
+module Privy
+  module Models
+    module Wallets
+      type tmmf_market_trade_terms =
+        {
+          deposit: Privy::Wallets::TmmfTradeTerms?,
+          withdraw: Privy::Wallets::TmmfTradeTerms?
+        }
+
+      class TmmfMarketTradeTerms < Privy::Internal::Type::BaseModel
+        attr_accessor deposit: Privy::Wallets::TmmfTradeTerms?
+
+        attr_accessor withdraw: Privy::Wallets::TmmfTradeTerms?
+
+        def initialize: (
+          deposit: Privy::Wallets::TmmfTradeTerms?,
+          withdraw: Privy::Wallets::TmmfTradeTerms?
+        ) -> void
+
+        def to_hash: -> {
+          deposit: Privy::Wallets::TmmfTradeTerms?,
+          withdraw: Privy::Wallets::TmmfTradeTerms?
+        }
+      end
+    end
+  end
+end

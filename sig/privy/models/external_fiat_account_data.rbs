@@ -6,6 +6,7 @@ module Privy
       | Privy::ExternalFiatAccountPixData
       | Privy::ExternalFiatAccountIbanData
       | Privy::ExternalFiatAccountSwiftData
+      | Privy::ExternalFiatAccountClabeData
 
     module ExternalFiatAccountData
       extend Privy::Internal::Type::Union

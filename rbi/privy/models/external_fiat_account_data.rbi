@@ -13,7 +13,8 @@ module Privy
             Privy::ExternalFiatAccountGBData,
             Privy::ExternalFiatAccountPixData,
             Privy::ExternalFiatAccountIbanData,
-            Privy::ExternalFiatAccountSwiftData
+            Privy::ExternalFiatAccountSwiftData,
+            Privy::ExternalFiatAccountClabeData
           )
         end
 

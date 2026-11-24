@@ -5,19 +5,23 @@ module Privy
         {
           expense_ratio: String?,
           fund: String,
+          fund_assets_usd: String?,
           gross_expense_ratio: String?,
           minimum_order_usd: String,
           nav_date: String?,
           nav_usd: String?,
           provider: Privy::Models::Wallets::tmmf_provider,
           seven_day_effective_yield: Privy::Wallets::TmmfFundYield?,
-          seven_day_yield: Privy::Wallets::TmmfFundYield?
+          seven_day_yield: Privy::Wallets::TmmfFundYield?,
+          trade_terms: Privy::Wallets::TmmfFundTradeTerms?
         }
 
       class TmmfFundResponse < Privy::Internal::Type::BaseModel
         attr_accessor expense_ratio: String?
 
         attr_accessor fund: String
+
+        attr_accessor fund_assets_usd: String?
 
         attr_accessor gross_expense_ratio: String?
 
@@ -33,28 +37,34 @@ module Privy
 
         attr_accessor seven_day_yield: Privy::Wallets::TmmfFundYield?
 
+        attr_accessor trade_terms: Privy::Wallets::TmmfFundTradeTerms?
+
         def initialize: (
           expense_ratio: String?,
           fund: String,
+          fund_assets_usd: String?,
           gross_expense_ratio: String?,
           minimum_order_usd: String,
           nav_date: String?,
           nav_usd: String?,
           provider: Privy::Models::Wallets::tmmf_provider,
           seven_day_effective_yield: Privy::Wallets::TmmfFundYield?,
-          seven_day_yield: Privy::Wallets::TmmfFundYield?
+          seven_day_yield: Privy::Wallets::TmmfFundYield?,
+          trade_terms: Privy::Wallets::TmmfFundTradeTerms?
         ) -> void
 
         def to_hash: -> {
           expense_ratio: String?,
           fund: String,
+          fund_assets_usd: String?,
           gross_expense_ratio: String?,
           minimum_order_usd: String,
           nav_date: String?,
           nav_usd: String?,
           provider: Privy::Models::Wallets::tmmf_provider,
           seven_day_effective_yield: Privy::Wallets::TmmfFundYield?,
-          seven_day_yield: Privy::Wallets::TmmfFundYield?
+          seven_day_yield: Privy::Wallets::TmmfFundYield?,
+          trade_terms: Privy::Wallets::TmmfFundTradeTerms?
         }
       end
     end

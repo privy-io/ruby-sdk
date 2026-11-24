@@ -5,7 +5,14 @@ module Privy
     # A fiat payment rail a payout can settle over. `ach` is a standard ACH credit to
     # the destination account.
     module PayoutPaymentRail
-      extend Privy::Internal::Type::Enum
+      extend Privy::Internal::Type::Union
+
+      Variants =
+        T.type_alias { T.any(Privy::PayoutPaymentRail::TaggedSymbol, String) }
+
+      sig { override.returns(T::Array[Privy::PayoutPaymentRail::Variants]) }
+      def self.variants
+      end
 
       TaggedSymbol = T.type_alias { T.all(Symbol, Privy::PayoutPaymentRail) }
       OrSymbol = T.type_alias { T.any(Symbol, String) }
@@ -19,10 +26,7 @@ module Privy
       FASTER_PAYMENTS =
         T.let(:faster_payments, Privy::PayoutPaymentRail::TaggedSymbol)
       PIX = T.let(:pix, Privy::PayoutPaymentRail::TaggedSymbol)
-
-      sig { override.returns(T::Array[Privy::PayoutPaymentRail::TaggedSymbol]) }
-      def self.values
-      end
+      SPEI = T.let(:spei, Privy::PayoutPaymentRail::TaggedSymbol)
     end
   end
 end

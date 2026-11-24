@@ -19,7 +19,8 @@ module Privy
             Privy::ExternalFiatAccountGBData,
             Privy::ExternalFiatAccountPixData,
             Privy::ExternalFiatAccountIbanData,
-            Privy::ExternalFiatAccountSwiftData
+            Privy::ExternalFiatAccountSwiftData,
+            Privy::ExternalFiatAccountClabeData
           )
         )
       end
@@ -91,7 +92,8 @@ module Privy
               Privy::ExternalFiatAccountGBData::OrHash,
               Privy::ExternalFiatAccountPixData::OrHash,
               Privy::ExternalFiatAccountIbanData::OrHash,
-              Privy::ExternalFiatAccountSwiftData::OrHash
+              Privy::ExternalFiatAccountSwiftData::OrHash,
+              Privy::ExternalFiatAccountClabeData::OrHash
             ),
           account_owner_name: String,
           currency: String,
@@ -134,7 +136,8 @@ module Privy
                 Privy::ExternalFiatAccountGBData,
                 Privy::ExternalFiatAccountPixData,
                 Privy::ExternalFiatAccountIbanData,
-                Privy::ExternalFiatAccountSwiftData
+                Privy::ExternalFiatAccountSwiftData,
+                Privy::ExternalFiatAccountClabeData
               ),
             account_owner_name: String,
             currency: String,

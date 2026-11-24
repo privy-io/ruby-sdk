@@ -830,6 +830,8 @@ module Privy
 
   ExternalFiatAccountBusinessOwner = Privy::Models::ExternalFiatAccountBusinessOwner
 
+  ExternalFiatAccountClabeData = Privy::Models::ExternalFiatAccountClabeData
+
   ExternalFiatAccountData = Privy::Models::ExternalFiatAccountData
 
   ExternalFiatAccountGBData = Privy::Models::ExternalFiatAccountGBData

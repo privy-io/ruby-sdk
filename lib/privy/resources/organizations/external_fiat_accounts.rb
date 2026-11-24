@@ -16,7 +16,7 @@ module Privy
         #
         # @param organization_id [String] The ID of the organization to create the external fiat account for.
         #
-        # @param account [Privy::Models::ExternalFiatAccountUsData, Privy::Models::ExternalFiatAccountGBData, Privy::Models::ExternalFiatAccountPixData, Privy::Models::ExternalFiatAccountIbanData, Privy::Models::ExternalFiatAccountSwiftData] Bank account details. The `type` field discriminates which shape applies.
+        # @param account [Privy::Models::ExternalFiatAccountUsData, Privy::Models::ExternalFiatAccountGBData, Privy::Models::ExternalFiatAccountPixData, Privy::Models::ExternalFiatAccountIbanData, Privy::Models::ExternalFiatAccountSwiftData, Privy::Models::ExternalFiatAccountClabeData] Bank account details. The `type` field discriminates which shape applies.
         #
         # @param account_owner_name [String]
         #

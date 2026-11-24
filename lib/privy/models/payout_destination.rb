@@ -13,8 +13,8 @@ module Privy
       #   A fiat payment rail a payout can settle over. `ach` is a standard ACH credit to
       #   the destination account.
       #
-      #   @return [Symbol, Privy::Models::PayoutPaymentRail, nil]
-      optional :payment_rail, enum: -> { Privy::PayoutPaymentRail }
+      #   @return [Symbol, String, Privy::Models::PayoutPaymentRail, nil]
+      optional :payment_rail, union: -> { Privy::PayoutPaymentRail }
 
       # @!method initialize(fiat_account_id:, payment_rail: nil)
       #   Some parameter documentations has been truncated, see
@@ -24,7 +24,7 @@ module Privy
       #
       #   @param fiat_account_id [String] The ID of a previously registered external fiat account to pay out to.
       #
-      #   @param payment_rail [Symbol, Privy::Models::PayoutPaymentRail] A fiat payment rail a payout can settle over. `ach` is a standard ACH credit to
+      #   @param payment_rail [Symbol, String, Privy::Models::PayoutPaymentRail] A fiat payment rail a payout can settle over. `ach` is a standard ACH credit to
     end
   end
 end

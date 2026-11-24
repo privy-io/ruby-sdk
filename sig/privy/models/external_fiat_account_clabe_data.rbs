@@ -1,0 +1,35 @@
+module Privy
+  module Models
+    type external_fiat_account_clabe_data =
+      {
+        account_number: String,
+        type: Privy::Models::ExternalFiatAccountClabeData::type_
+      }
+
+    class ExternalFiatAccountClabeData < Privy::Internal::Type::BaseModel
+      attr_accessor account_number: String
+
+      attr_accessor type: Privy::Models::ExternalFiatAccountClabeData::type_
+
+      def initialize: (
+        account_number: String,
+        type: Privy::Models::ExternalFiatAccountClabeData::type_
+      ) -> void
+
+      def to_hash: -> {
+        account_number: String,
+        type: Privy::Models::ExternalFiatAccountClabeData::type_
+      }
+
+      type type_ = :clabe
+
+      module Type
+        extend Privy::Internal::Type::Enum
+
+        CLABE: :clabe
+
+        def self?.values: -> ::Array[Privy::Models::ExternalFiatAccountClabeData::type_]
+      end
+    end
+  end
+end

@@ -17,6 +17,13 @@ module Privy
         #   @return [String]
         required :fund, String
 
+        # @!attribute fund_assets_usd
+        #   The fund's total assets under management in USD, as a decimal string. Null
+        #   without a chain, or when the provider reports none.
+        #
+        #   @return [String, nil]
+        required :fund_assets_usd, String, nil?: true
+
         # @!attribute gross_expense_ratio
         #   Expense ratio before fee waivers as a decimal, or null without one or when the
         #   provider call fails.
@@ -61,7 +68,13 @@ module Privy
         #   @return [Privy::Models::Wallets::TmmfFundYield, nil]
         required :seven_day_yield, -> { Privy::Wallets::TmmfFundYield }, nil?: true
 
-        # @!method initialize(expense_ratio:, fund:, gross_expense_ratio:, minimum_order_usd:, nav_date:, nav_usd:, provider:, seven_day_effective_yield:, seven_day_yield:)
+        # @!attribute trade_terms
+        #   The provider's trade terms for the fund on a chain, for each market.
+        #
+        #   @return [Privy::Models::Wallets::TmmfFundTradeTerms, nil]
+        required :trade_terms, -> { Privy::Wallets::TmmfFundTradeTerms }, nil?: true
+
+        # @!method initialize(expense_ratio:, fund:, fund_assets_usd:, gross_expense_ratio:, minimum_order_usd:, nav_date:, nav_usd:, provider:, seven_day_effective_yield:, seven_day_yield:, trade_terms:)
         #   Some parameter documentations has been truncated, see
         #   {Privy::Models::Wallets::TmmfFundResponse} for more details.
         #
@@ -71,6 +84,8 @@ module Privy
         #   @param expense_ratio [String, nil] Net expense ratio as a decimal, e.g. "0.0025" for 0.25%, or null without one or
         #
         #   @param fund [String] Fund ticker, e.g. "WTGXX". Case-insensitive.
+        #
+        #   @param fund_assets_usd [String, nil] The fund's total assets under management in USD, as a decimal string. Null witho
         #
         #   @param gross_expense_ratio [String, nil] Expense ratio before fee waivers as a decimal, or null without one or when the p
         #
@@ -85,6 +100,8 @@ module Privy
         #   @param seven_day_effective_yield [Privy::Models::Wallets::TmmfFundYield, nil] A yield the provider published for a fund, and its date.
         #
         #   @param seven_day_yield [Privy::Models::Wallets::TmmfFundYield, nil] A yield the provider published for a fund, and its date.
+        #
+        #   @param trade_terms [Privy::Models::Wallets::TmmfFundTradeTerms, nil] The provider's trade terms for the fund on a chain, for each market.
       end
     end
   end

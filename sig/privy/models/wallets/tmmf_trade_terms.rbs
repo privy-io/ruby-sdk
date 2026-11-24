@@ -1,0 +1,17 @@
+module Privy
+  module Models
+    module Wallets
+      type tmmf_trade_terms = { fee_bps: String, rate: String }
+
+      class TmmfTradeTerms < Privy::Internal::Type::BaseModel
+        attr_accessor fee_bps: String
+
+        attr_accessor rate: String
+
+        def initialize: (fee_bps: String, rate: String) -> void
+
+        def to_hash: -> { fee_bps: String, rate: String }
+      end
+    end
+  end
+end
