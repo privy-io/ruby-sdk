@@ -4,11 +4,12 @@ module Privy
       {
         chain: Privy::Models::custodial_wallet_chain,
         provider: Privy::Models::custodial_wallet_provider,
-        provider_user_id: String,
         additional_signers: Privy::Models::additional_signer_input,
+        entity: Privy::WalletEntityAssignmentRequestBody,
         owner: Privy::Models::owner_input?,
         owner_id: String?,
-        policy_ids: Privy::Models::policy_input
+        policy_ids: Privy::Models::policy_input,
+        provider_user_id: String
       }
 
     class CustodialWalletCreateInput < Privy::Internal::Type::BaseModel
@@ -16,13 +17,17 @@ module Privy
 
       attr_accessor provider: Privy::Models::custodial_wallet_provider
 
-      attr_accessor provider_user_id: String
-
       attr_reader additional_signers: Privy::Models::additional_signer_input?
 
       def additional_signers=: (
         Privy::Models::additional_signer_input
       ) -> Privy::Models::additional_signer_input
+
+      attr_reader entity: Privy::WalletEntityAssignmentRequestBody?
+
+      def entity=: (
+        Privy::WalletEntityAssignmentRequestBody
+      ) -> Privy::WalletEntityAssignmentRequestBody
 
       attr_accessor owner: Privy::Models::owner_input?
 
@@ -34,24 +39,30 @@ module Privy
         Privy::Models::policy_input
       ) -> Privy::Models::policy_input
 
+      attr_reader provider_user_id: String?
+
+      def provider_user_id=: (String) -> String
+
       def initialize: (
         chain: Privy::Models::custodial_wallet_chain,
         provider: Privy::Models::custodial_wallet_provider,
-        provider_user_id: String,
         ?additional_signers: Privy::Models::additional_signer_input,
+        ?entity: Privy::WalletEntityAssignmentRequestBody,
         ?owner: Privy::Models::owner_input?,
         ?owner_id: String?,
-        ?policy_ids: Privy::Models::policy_input
+        ?policy_ids: Privy::Models::policy_input,
+        ?provider_user_id: String
       ) -> void
 
       def to_hash: -> {
         chain: Privy::Models::custodial_wallet_chain,
         provider: Privy::Models::custodial_wallet_provider,
-        provider_user_id: String,
         additional_signers: Privy::Models::additional_signer_input,
+        entity: Privy::WalletEntityAssignmentRequestBody,
         owner: Privy::Models::owner_input?,
         owner_id: String?,
-        policy_ids: Privy::Models::policy_input
+        policy_ids: Privy::Models::policy_input,
+        provider_user_id: String
       }
     end
   end

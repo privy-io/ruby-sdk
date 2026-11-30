@@ -16,11 +16,6 @@ module Privy
       sig { returns(Privy::CustodialWalletProvider::OrSymbol) }
       attr_accessor :provider
 
-      # The resource ID of the beneficiary of the custodial wallet, given by the
-      # licensing provider.
-      sig { returns(String) }
-      attr_accessor :provider_user_id
-
       # Additional signers for the wallet.
       sig { returns(T.nilable(T::Array[Privy::AdditionalSignerItemInput])) }
       attr_reader :additional_signers
@@ -31,6 +26,15 @@ module Privy
         ).void
       end
       attr_writer :additional_signers
+
+      # Request body for assigning an entity to a wallet.
+      sig { returns(T.nilable(Privy::WalletEntityAssignmentRequestBody)) }
+      attr_reader :entity
+
+      sig do
+        params(entity: Privy::WalletEntityAssignmentRequestBody::OrHash).void
+      end
+      attr_writer :entity
 
       # The owner of the resource, specified as a Privy user ID, a P-256 public key, or
       # null to remove the current owner.
@@ -53,14 +57,21 @@ module Privy
       sig { params(policy_ids: T::Array[String]).void }
       attr_writer :policy_ids
 
+      # The Bridge customer ID associated with the wallet. Use `entity` instead.
+      sig { returns(T.nilable(String)) }
+      attr_reader :provider_user_id
+
+      sig { params(provider_user_id: String).void }
+      attr_writer :provider_user_id
+
       # The input for creating a custodial wallet.
       sig do
         params(
           chain: Privy::CustodialWalletChain::OrSymbol,
           provider: Privy::CustodialWalletProvider::OrSymbol,
-          provider_user_id: String,
           additional_signers:
             T::Array[Privy::AdditionalSignerItemInput::OrHash],
+          entity: Privy::WalletEntityAssignmentRequestBody::OrHash,
           owner:
             T.nilable(
               T.any(
@@ -69,7 +80,8 @@ module Privy
               )
             ),
           owner_id: T.nilable(String),
-          policy_ids: T::Array[String]
+          policy_ids: T::Array[String],
+          provider_user_id: String
         ).returns(T.attached_class)
       end
       def self.new(
@@ -77,11 +89,10 @@ module Privy
         chain:,
         # The provider of the custodial wallet.
         provider:,
-        # The resource ID of the beneficiary of the custodial wallet, given by the
-        # licensing provider.
-        provider_user_id:,
         # Additional signers for the wallet.
         additional_signers: nil,
+        # Request body for assigning an entity to a wallet.
+        entity: nil,
         # The owner of the resource, specified as a Privy user ID, a P-256 public key, or
         # null to remove the current owner.
         owner: nil,
@@ -89,7 +100,9 @@ module Privy
         # not specify an owner.
         owner_id: nil,
         # An optional list of up to one policy ID to enforce on the wallet.
-        policy_ids: nil
+        policy_ids: nil,
+        # The Bridge customer ID associated with the wallet. Use `entity` instead.
+        provider_user_id: nil
       )
       end
 
@@ -98,14 +111,15 @@ module Privy
           {
             chain: Privy::CustodialWalletChain::OrSymbol,
             provider: Privy::CustodialWalletProvider::OrSymbol,
-            provider_user_id: String,
             additional_signers: T::Array[Privy::AdditionalSignerItemInput],
+            entity: Privy::WalletEntityAssignmentRequestBody,
             owner:
               T.nilable(
                 T.any(Privy::OwnerInputUser, Privy::OwnerInputPublicKey)
               ),
             owner_id: T.nilable(String),
-            policy_ids: T::Array[String]
+            policy_ids: T::Array[String],
+            provider_user_id: String
           }
         )
       end
