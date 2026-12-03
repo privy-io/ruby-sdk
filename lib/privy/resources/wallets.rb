@@ -45,7 +45,7 @@ module Privy
       #
       # @param entity [Privy::Models::WalletEntityAssignmentRequestBody] Body param: Request body for assigning an entity to a wallet.
       #
-      # @param external_id [String] Body param: A customer-provided identifier for mapping to external systems. URL-
+      # @param external_id [String] Body param: A customer-provided identifier for mapping the wallet to an external
       #
       # @param owner [Privy::Models::OwnerInputUser, Privy::Models::OwnerInputPublicKey, nil] Body param: The owner of the resource, specified as a Privy user ID, a P-256 pub
       #
@@ -86,7 +86,7 @@ module Privy
       #
       # @param display_name [String, nil] Body param: A human-readable label for the wallet. Set to null to clear.
       #
-      # @param external_id [String] Body param: A customer-provided identifier for mapping to external systems. URL-
+      # @param external_id [String] Body param: A customer-provided identifier for mapping the wallet to an external
       #
       # @param owner [Privy::Models::OwnerInputUser, Privy::Models::OwnerInputPublicKey, nil] Body param: The owner of the resource, specified as a Privy user ID, a P-256 pub
       #
@@ -200,7 +200,7 @@ module Privy
       #
       # @param entity [Privy::Models::WalletEntityAssignmentRequestBody] Request body for assigning an entity to a wallet.
       #
-      # @param external_id [String] A customer-provided identifier for mapping to external systems. URL-safe charact
+      # @param external_id [String] A customer-provided identifier for mapping the wallet to an external system. Wri
       #
       # @param owner [Privy::Models::OwnerInputUser, Privy::Models::OwnerInputPublicKey, nil] The owner of the resource, specified as a Privy user ID, a P-256 public key, or
       #

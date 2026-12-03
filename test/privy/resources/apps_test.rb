@@ -109,7 +109,8 @@ class Privy::Test::Resources::AppsTest < Privy::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: ^(Privy::Internal::Type::ArrayOf[Privy::TestAccount])
+        data: ^(Privy::Internal::Type::ArrayOf[Privy::TestAccount]),
+        max_test_accounts: Integer
       }
     end
   end

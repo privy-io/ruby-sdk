@@ -109,6 +109,15 @@ module Privy
         ?request_options: Privy::request_opts
       ) -> Privy::TransferIntentResponse
 
+      def update_condition_set_item: (
+        String condition_set_item_id,
+        condition_set_id: String,
+        ?name: String?,
+        ?value: String,
+        ?privy_request_expiry: String,
+        ?request_options: Privy::request_opts
+      ) -> Privy::ConditionSetItemUpdateIntentResponse
+
       def update_condition_set_items: (
         String condition_set_id,
         condition_set_items_request_body: Privy::Models::condition_set_items_request_body,

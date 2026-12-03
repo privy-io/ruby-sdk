@@ -4,6 +4,7 @@ module Privy
       {
         provider: Privy::Models::kyx_provider,
         client_agreement_id: String,
+        collect: Privy::Models::kyc_link_collect,
         email: String,
         endorsements: ::Array[String],
         environment: Privy::Models::kyx_environment,
@@ -16,6 +17,12 @@ module Privy
       attr_reader client_agreement_id: String?
 
       def client_agreement_id=: (String) -> String
+
+      attr_reader collect: Privy::Models::kyc_link_collect?
+
+      def collect=: (
+        Privy::Models::kyc_link_collect
+      ) -> Privy::Models::kyc_link_collect
 
       attr_reader email: String?
 
@@ -38,6 +45,7 @@ module Privy
       def initialize: (
         provider: Privy::Models::kyx_provider,
         ?client_agreement_id: String,
+        ?collect: Privy::Models::kyc_link_collect,
         ?email: String,
         ?endorsements: ::Array[String],
         ?environment: Privy::Models::kyx_environment,
@@ -47,6 +55,7 @@ module Privy
       def to_hash: -> {
         provider: Privy::Models::kyx_provider,
         client_agreement_id: String,
+        collect: Privy::Models::kyc_link_collect,
         email: String,
         endorsements: ::Array[String],
         environment: Privy::Models::kyx_environment,

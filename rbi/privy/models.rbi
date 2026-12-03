@@ -471,6 +471,9 @@ module Privy
   ConditionSetItemIntentDeleteRequestDetails =
     Privy::Models::ConditionSetItemIntentDeleteRequestDetails
 
+  ConditionSetItemIntentPatchRequestDetails =
+    Privy::Models::ConditionSetItemIntentPatchRequestDetails
+
   ConditionSetItemIntentRequestDetails =
     Privy::Models::ConditionSetItemIntentRequestDetails
 
@@ -494,6 +497,9 @@ module Privy
     )
 
   ConditionSetItemsResponse = Privy::Models::ConditionSetItemsResponse
+
+  ConditionSetItemUpdateIntentResponse =
+    Privy::Models::ConditionSetItemUpdateIntentResponse
 
   ConditionSetItemValueInput = Privy::Models::ConditionSetItemValueInput
 
@@ -1193,6 +1199,9 @@ module Privy
 
   IntentType = Privy::Models::IntentType
 
+  IntentUpdateConditionSetItemParams =
+    Privy::Models::IntentUpdateConditionSetItemParams
+
   IntentUpdateConditionSetItemsParams =
     Privy::Models::IntentUpdateConditionSetItemsParams
 
@@ -1516,6 +1525,8 @@ module Privy
   KYBSubmitRequestBody = Privy::Models::KYBSubmitRequestBody
 
   KYBTosRequestBody = Privy::Models::KYBTosRequestBody
+
+  KYCLinkCollect = Privy::Models::KYCLinkCollect
 
   KYCLinksRequestBody = Privy::Models::KYCLinksRequestBody
 

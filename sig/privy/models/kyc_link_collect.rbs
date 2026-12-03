@@ -1,0 +1,14 @@
+module Privy
+  module Models
+    type kyc_link_collect = :all | :incomplete_only
+
+    module KYCLinkCollect
+      extend Privy::Internal::Type::Enum
+
+      ALL: :all
+      INCOMPLETE_ONLY: :incomplete_only
+
+      def self?.values: -> ::Array[Privy::Models::kyc_link_collect]
+    end
+  end
+end

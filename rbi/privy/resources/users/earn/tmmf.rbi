@@ -11,6 +11,7 @@ module Privy
           sig do
             params(
               user_id: String,
+              environment: Privy::KyxEnvironment::OrSymbol,
               provider: T.any(Privy::Wallets::TmmfProvider::OrSymbol, String),
               wallet_id: String,
               wallets_cursor: String,
@@ -21,6 +22,8 @@ module Privy
           def get(
             # ID of the Privy user.
             user_id,
+            # Provider environment. Defaults to sandbox.
+            environment: nil,
             # The fund provider.
             provider: nil,
             # Only return the registration of this wallet.

@@ -9,9 +9,11 @@ module Privy
           # Returns a user's registration with each tMMF provider and a page of the wallets
           # registered for it, with each status read live from the provider.
           #
-          # @overload get(user_id, provider: nil, wallet_id: nil, wallets_cursor: nil, wallets_limit: nil, request_options: {})
+          # @overload get(user_id, environment: nil, provider: nil, wallet_id: nil, wallets_cursor: nil, wallets_limit: nil, request_options: {})
           #
           # @param user_id [String] ID of the Privy user.
+          #
+          # @param environment [Symbol, Privy::Models::KyxEnvironment] Provider environment. Defaults to sandbox.
           #
           # @param provider [Symbol, String, Privy::Models::Wallets::TmmfProvider] The fund provider.
           #

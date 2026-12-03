@@ -73,6 +73,7 @@ class Privy::Test::Resources::Wallets::Earn::TmmfTest < Privy::Test::ResourceTes
         address: String,
         chain: String,
         created_at: Integer,
+        environment: Privy::KyxEnvironment,
         provider: Privy::Wallets::TmmfProvider,
         status: Privy::Wallets::TmmfProviderWalletStatus | nil,
         updated_at: Integer,

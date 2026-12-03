@@ -210,9 +210,8 @@ module Privy
         sig { params(display_name: String).void }
         attr_writer :display_name
 
-        # A customer-provided identifier for mapping to external systems. URL-safe
-        # characters only ([a-zA-Z0-9_-]), max 64 chars. Write-once: cannot be changed
-        # after creation.
+        # A customer-provided identifier for mapping the wallet to an external system.
+        # Write-once: cannot be changed once set.
         sig { returns(T.nilable(String)) }
         attr_reader :external_id
 
@@ -243,9 +242,8 @@ module Privy
           derivation: nil,
           # A human-readable label for the wallet.
           display_name: nil,
-          # A customer-provided identifier for mapping to external systems. URL-safe
-          # characters only ([a-zA-Z0-9_-]), max 64 chars. Write-once: cannot be changed
-          # after creation.
+          # A customer-provided identifier for mapping the wallet to an external system.
+          # Write-once: cannot be changed once set.
           external_id: nil,
           # An optional list of up to one policy ID to enforce on the wallet.
           policy_ids: nil

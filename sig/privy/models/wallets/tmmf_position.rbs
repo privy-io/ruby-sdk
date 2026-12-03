@@ -4,6 +4,7 @@ module Privy
       type tmmf_position =
         {
           chain: String,
+          environment: Privy::Models::kyx_environment,
           fund: String,
           nav_date: String?,
           nav_usd: String?,
@@ -18,6 +19,8 @@ module Privy
 
       class TmmfPosition < Privy::Internal::Type::BaseModel
         attr_accessor chain: String
+
+        attr_accessor environment: Privy::Models::kyx_environment
 
         attr_accessor fund: String
 
@@ -41,6 +44,7 @@ module Privy
 
         def initialize: (
           chain: String,
+          environment: Privy::Models::kyx_environment,
           fund: String,
           nav_date: String?,
           nav_usd: String?,
@@ -55,6 +59,7 @@ module Privy
 
         def to_hash: -> {
           chain: String,
+          environment: Privy::Models::kyx_environment,
           fund: String,
           nav_date: String?,
           nav_usd: String?,

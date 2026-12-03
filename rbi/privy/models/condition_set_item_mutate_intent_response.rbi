@@ -19,7 +19,7 @@ module Privy
       attr_accessor :intent_type
 
       # The original condition set item request. Method is POST (add items), PUT
-      # (replace items), or DELETE (delete an item)
+      # (replace items), PATCH (update an item), or DELETE (delete an item)
       sig { returns(Privy::ConditionSetItemIntentRequestDetails::Variants) }
       attr_accessor :request_details
 
@@ -56,6 +56,7 @@ module Privy
             T.any(
               Privy::ConditionSetItemIntentCreateRequestDetails::OrHash,
               Privy::ConditionSetItemIntentUpdateRequestDetails::OrHash,
+              Privy::ConditionSetItemIntentPatchRequestDetails::OrHash,
               Privy::ConditionSetItemIntentDeleteRequestDetails::OrHash
             ),
           action_result: Privy::BaseActionResult::OrHash,
@@ -66,7 +67,7 @@ module Privy
       def self.new(
         intent_type:,
         # The original condition set item request. Method is POST (add items), PUT
-        # (replace items), or DELETE (delete an item)
+        # (replace items), PATCH (update an item), or DELETE (delete an item)
         request_details:,
         # Result of condition set item execution (only present if status is 'executed' or
         # 'failed')

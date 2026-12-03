@@ -1,0 +1,40 @@
+module Privy
+  module Models
+    type condition_set_item_intent_patch_request_details =
+      {
+        body: Privy::UpdateConditionSetItemRequestBody,
+        method_: Privy::Models::ConditionSetItemIntentPatchRequestDetails::method_,
+        url: String
+      }
+
+    class ConditionSetItemIntentPatchRequestDetails < Privy::Internal::Type::BaseModel
+      attr_accessor body: Privy::UpdateConditionSetItemRequestBody
+
+      attr_accessor method_: Privy::Models::ConditionSetItemIntentPatchRequestDetails::method_
+
+      attr_accessor url: String
+
+      def initialize: (
+        body: Privy::UpdateConditionSetItemRequestBody,
+        method_: Privy::Models::ConditionSetItemIntentPatchRequestDetails::method_,
+        url: String
+      ) -> void
+
+      def to_hash: -> {
+        body: Privy::UpdateConditionSetItemRequestBody,
+        method_: Privy::Models::ConditionSetItemIntentPatchRequestDetails::method_,
+        url: String
+      }
+
+      type method_ = :PATCH
+
+      module Method
+        extend Privy::Internal::Type::Enum
+
+        PATCH: :PATCH
+
+        def self?.values: -> ::Array[Privy::Models::ConditionSetItemIntentPatchRequestDetails::method_]
+      end
+    end
+  end
+end

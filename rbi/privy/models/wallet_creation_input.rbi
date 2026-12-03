@@ -34,9 +34,8 @@ module Privy
       sig { params(create_smart_wallet: T::Boolean).void }
       attr_writer :create_smart_wallet
 
-      # A customer-provided identifier for mapping to external systems. Write-once, set
-      # only at creation. Must be alphanumeric, hyphens, or underscores, max 64
-      # characters.
+      # A customer-provided identifier for mapping the wallet to an external system.
+      # Write-once: cannot be changed once set.
       sig { returns(T.nilable(String)) }
       attr_reader :external_id
 
@@ -71,9 +70,8 @@ module Privy
         # Create a smart wallet with this wallet as the signer. Only supported for wallets
         # with `chain_type: "ethereum"`.
         create_smart_wallet: nil,
-        # A customer-provided identifier for mapping to external systems. Write-once, set
-        # only at creation. Must be alphanumeric, hyphens, or underscores, max 64
-        # characters.
+        # A customer-provided identifier for mapping the wallet to an external system.
+        # Write-once: cannot be changed once set.
         external_id: nil,
         # Policy IDs to enforce on the wallet. Currently, only one policy is supported per
         # wallet.

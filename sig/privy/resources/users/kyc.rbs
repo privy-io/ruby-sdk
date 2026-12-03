@@ -11,6 +11,7 @@ module Privy
           String user_id,
           provider: Privy::Models::kyx_provider,
           ?client_agreement_id: String,
+          ?collect: Privy::Models::kyc_link_collect,
           ?email: String,
           ?endorsements: ::Array[String],
           ?environment: Privy::Models::kyx_environment,

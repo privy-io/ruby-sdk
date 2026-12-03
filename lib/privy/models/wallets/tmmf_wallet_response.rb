@@ -22,6 +22,12 @@ module Privy
         #   @return [Integer]
         required :created_at, Integer
 
+        # @!attribute environment
+        #   Provider environment (production or sandbox).
+        #
+        #   @return [Symbol, Privy::Models::KyxEnvironment]
+        required :environment, enum: -> { Privy::KyxEnvironment }
+
         # @!attribute provider
         #   The fund provider.
         #
@@ -53,7 +59,7 @@ module Privy
         #   @return [String]
         required :wallet_id, String
 
-        # @!method initialize(address:, chain:, created_at:, provider:, status:, updated_at:, user_id:, wallet_id:)
+        # @!method initialize(address:, chain:, created_at:, environment:, provider:, status:, updated_at:, user_id:, wallet_id:)
         #   Some parameter documentations has been truncated, see
         #   {Privy::Models::Wallets::TmmfWalletResponse} for more details.
         #
@@ -64,6 +70,8 @@ module Privy
         #   @param chain [String] Chain the fund is held on, e.g. "ethereum_sepolia".
         #
         #   @param created_at [Integer] Unix timestamp in milliseconds when the wallet registration was created.
+        #
+        #   @param environment [Symbol, Privy::Models::KyxEnvironment] Provider environment (production or sandbox).
         #
         #   @param provider [Symbol, String, Privy::Models::Wallets::TmmfProvider] The fund provider.
         #

@@ -6,6 +6,7 @@ module Privy
           address: String,
           chain: String,
           created_at: Integer,
+          environment: Privy::Models::kyx_environment,
           provider: Privy::Models::Wallets::tmmf_provider,
           status: Privy::Models::Wallets::tmmf_provider_wallet_status?,
           updated_at: Integer,
@@ -19,6 +20,8 @@ module Privy
         attr_accessor chain: String
 
         attr_accessor created_at: Integer
+
+        attr_accessor environment: Privy::Models::kyx_environment
 
         attr_accessor provider: Privy::Models::Wallets::tmmf_provider
 
@@ -34,6 +37,7 @@ module Privy
           address: String,
           chain: String,
           created_at: Integer,
+          environment: Privy::Models::kyx_environment,
           provider: Privy::Models::Wallets::tmmf_provider,
           status: Privy::Models::Wallets::tmmf_provider_wallet_status?,
           updated_at: Integer,
@@ -45,6 +49,7 @@ module Privy
           address: String,
           chain: String,
           created_at: Integer,
+          environment: Privy::Models::kyx_environment,
           provider: Privy::Models::Wallets::tmmf_provider,
           status: Privy::Models::Wallets::tmmf_provider_wallet_status?,
           updated_at: Integer,

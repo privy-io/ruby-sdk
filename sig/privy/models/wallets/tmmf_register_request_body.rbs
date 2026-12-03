@@ -2,21 +2,33 @@ module Privy
   module Models
     module Wallets
       type tmmf_register_request_body =
-        { chain: String, provider: Privy::Models::Wallets::tmmf_provider }
+        {
+          chain: String,
+          provider: Privy::Models::Wallets::tmmf_provider,
+          environment: Privy::Models::kyx_environment
+        }
 
       class TmmfRegisterRequestBody < Privy::Internal::Type::BaseModel
         attr_accessor chain: String
 
         attr_accessor provider: Privy::Models::Wallets::tmmf_provider
 
+        attr_reader environment: Privy::Models::kyx_environment?
+
+        def environment=: (
+          Privy::Models::kyx_environment
+        ) -> Privy::Models::kyx_environment
+
         def initialize: (
           chain: String,
-          provider: Privy::Models::Wallets::tmmf_provider
+          provider: Privy::Models::Wallets::tmmf_provider,
+          ?environment: Privy::Models::kyx_environment
         ) -> void
 
         def to_hash: -> {
           chain: String,
-          provider: Privy::Models::Wallets::tmmf_provider
+          provider: Privy::Models::Wallets::tmmf_provider,
+          environment: Privy::Models::kyx_environment
         }
       end
     end

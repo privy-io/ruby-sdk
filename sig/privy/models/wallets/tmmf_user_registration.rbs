@@ -3,21 +3,26 @@ module Privy
     module Wallets
       type tmmf_user_registration =
         {
+          environment: Privy::Models::kyx_environment,
           provider: Privy::Models::Wallets::tmmf_provider,
           status: Privy::Models::Wallets::tmmf_registration_status
         }
 
       class TmmfUserRegistration < Privy::Internal::Type::BaseModel
+        attr_accessor environment: Privy::Models::kyx_environment
+
         attr_accessor provider: Privy::Models::Wallets::tmmf_provider
 
         attr_accessor status: Privy::Models::Wallets::tmmf_registration_status
 
         def initialize: (
+          environment: Privy::Models::kyx_environment,
           provider: Privy::Models::Wallets::tmmf_provider,
           status: Privy::Models::Wallets::tmmf_registration_status
         ) -> void
 
         def to_hash: -> {
+          environment: Privy::Models::kyx_environment,
           provider: Privy::Models::Wallets::tmmf_provider,
           status: Privy::Models::Wallets::tmmf_registration_status
         }

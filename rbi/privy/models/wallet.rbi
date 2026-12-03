@@ -95,9 +95,8 @@ module Privy
       sig { params(entity: T.nilable(Privy::WalletEntity::OrHash)).void }
       attr_writer :entity
 
-      # A customer-provided identifier for mapping to external systems. URL-safe
-      # characters only ([a-zA-Z0-9_-]), max 64 chars. Write-once: cannot be changed
-      # once set.
+      # A customer-provided identifier for mapping the wallet to an external system.
+      # Write-once: cannot be changed once set.
       sig { returns(T.nilable(String)) }
       attr_reader :external_id
 
@@ -179,9 +178,8 @@ module Privy
         display_name: nil,
         # The entity a wallet is attributed to.
         entity: nil,
-        # A customer-provided identifier for mapping to external systems. URL-safe
-        # characters only ([a-zA-Z0-9_-]), max 64 chars. Write-once: cannot be changed
-        # once set.
+        # A customer-provided identifier for mapping the wallet to an external system.
+        # Write-once: cannot be changed once set.
         external_id: nil,
         # ID of the HD root wallet this wallet was derived from, or null if it was not
         # derived from another wallet.

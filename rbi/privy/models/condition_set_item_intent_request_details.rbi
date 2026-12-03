@@ -3,7 +3,7 @@
 module Privy
   module Models
     # The original condition set item request. Method is POST (add items), PUT
-    # (replace items), or DELETE (delete an item)
+    # (replace items), PATCH (update an item), or DELETE (delete an item)
     module ConditionSetItemIntentRequestDetails
       extend Privy::Internal::Type::Union
 
@@ -12,6 +12,7 @@ module Privy
           T.any(
             Privy::ConditionSetItemIntentCreateRequestDetails,
             Privy::ConditionSetItemIntentUpdateRequestDetails,
+            Privy::ConditionSetItemIntentPatchRequestDetails,
             Privy::ConditionSetItemIntentDeleteRequestDetails
           )
         end

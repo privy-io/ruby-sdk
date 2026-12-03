@@ -3,6 +3,7 @@ module Privy
     type condition_set_item_intent_request_details =
       Privy::ConditionSetItemIntentCreateRequestDetails
       | Privy::ConditionSetItemIntentUpdateRequestDetails
+      | Privy::ConditionSetItemIntentPatchRequestDetails
       | Privy::ConditionSetItemIntentDeleteRequestDetails
 
     module ConditionSetItemIntentRequestDetails

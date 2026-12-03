@@ -23,6 +23,10 @@ module Privy
       sig { returns(Integer) }
       attr_accessor :created_at
 
+      # Provider environment (production or sandbox).
+      sig { returns(Privy::KyxEnvironment::TaggedSymbol) }
+      attr_accessor :environment
+
       # The ID of this event, stable across repeat deliveries so clients can deduplicate
       # on it.
       sig { returns(String) }
@@ -80,6 +84,7 @@ module Privy
           address: String,
           chain: String,
           created_at: Integer,
+          environment: Privy::KyxEnvironment::OrSymbol,
           event_id: String,
           provider: T.any(Privy::Wallets::TmmfProvider::OrSymbol, String),
           status:
@@ -101,6 +106,8 @@ module Privy
         chain:,
         # Unix timestamp in milliseconds when the wallet registration was created.
         created_at:,
+        # Provider environment (production or sandbox).
+        environment:,
         # The ID of this event, stable across repeat deliveries so clients can deduplicate
         # on it.
         event_id:,
@@ -132,6 +139,7 @@ module Privy
             address: String,
             chain: String,
             created_at: Integer,
+            environment: Privy::KyxEnvironment::TaggedSymbol,
             event_id: String,
             provider: Privy::Wallets::TmmfProvider::Variants,
             status:

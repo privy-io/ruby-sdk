@@ -17,6 +17,7 @@ module Privy
               deposit_asset: String,
               fund: String,
               order_type: Privy::Wallets::TmmfOrderType::OrSymbol,
+              environment: Privy::KyxEnvironment::OrSymbol,
               nonce: String,
               reference_id: String,
               privy_authorization_signature: String,
@@ -40,6 +41,8 @@ module Privy
             # Body param: How a tMMF order fills: `secondary` from the provider pool in
             # minutes, or `primary` at the next NAV strike.
             order_type:,
+            # Body param: Provider environment (production or sandbox).
+            environment: nil,
             # Body param: Unique caller-generated nonce used to prevent replaying a signed
             # wallet action request. Must be at least 24 characters (e.g. a cuid2 or UUID).
             nonce: nil,
@@ -66,6 +69,7 @@ module Privy
               wallet_id: String,
               chain: String,
               cursor: String,
+              environment: Privy::KyxEnvironment::OrSymbol,
               fund: String,
               limit: Integer,
               provider: T.any(Privy::Wallets::TmmfProvider::OrSymbol, String),
@@ -79,6 +83,8 @@ module Privy
             chain: nil,
             # Cursor returned by the previous page.
             cursor: nil,
+            # Provider environment. Defaults to sandbox.
+            environment: nil,
             # Fund ticker, e.g. "WTGXX". Case-insensitive.
             fund: nil,
             limit: nil,
@@ -96,6 +102,7 @@ module Privy
               wallet_id: String,
               chain: String,
               provider: T.any(Privy::Wallets::TmmfProvider::OrSymbol, String),
+              environment: Privy::KyxEnvironment::OrSymbol,
               request_options: Privy::RequestOptions::OrHash
             ).returns(Privy::Wallets::TmmfWalletResponse)
           end
@@ -106,6 +113,8 @@ module Privy
             chain:,
             # The fund provider.
             provider:,
+            # Provider environment (production or sandbox).
+            environment: nil,
             request_options: {}
           )
           end
@@ -121,6 +130,7 @@ module Privy
               order_type: Privy::Wallets::TmmfOrderType::OrSymbol,
               shares: String,
               withdraw_asset: String,
+              environment: Privy::KyxEnvironment::OrSymbol,
               nonce: String,
               reference_id: String,
               privy_authorization_signature: String,
@@ -144,6 +154,8 @@ module Privy
             shares:,
             # Body param: Currency symbol, e.g. "USDC". Case-insensitive.
             withdraw_asset:,
+            # Body param: Provider environment (production or sandbox).
+            environment: nil,
             # Body param: Unique caller-generated nonce used to prevent replaying a signed
             # wallet action request. Must be at least 24 characters (e.g. a cuid2 or UUID).
             nonce: nil,

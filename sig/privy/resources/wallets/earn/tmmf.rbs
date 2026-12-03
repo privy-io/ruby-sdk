@@ -10,6 +10,7 @@ module Privy
             deposit_asset: String,
             fund: String,
             order_type: Privy::Models::Wallets::tmmf_order_type,
+            ?environment: Privy::Models::kyx_environment,
             ?nonce: String,
             ?reference_id: String,
             ?privy_authorization_signature: String,
@@ -22,6 +23,7 @@ module Privy
             String wallet_id,
             ?chain: String,
             ?cursor: String,
+            ?environment: Privy::Models::kyx_environment,
             ?fund: String,
             ?limit: Integer,
             ?provider: Privy::Models::Wallets::tmmf_provider,
@@ -32,6 +34,7 @@ module Privy
             String wallet_id,
             chain: String,
             provider: Privy::Models::Wallets::tmmf_provider,
+            ?environment: Privy::Models::kyx_environment,
             ?request_options: Privy::request_opts
           ) -> Privy::Wallets::TmmfWalletResponse
 
@@ -42,6 +45,7 @@ module Privy
             order_type: Privy::Models::Wallets::tmmf_order_type,
             shares: String,
             withdraw_asset: String,
+            ?environment: Privy::Models::kyx_environment,
             ?nonce: String,
             ?reference_id: String,
             ?privy_authorization_signature: String,

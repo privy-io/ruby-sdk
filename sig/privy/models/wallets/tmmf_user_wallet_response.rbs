@@ -5,6 +5,7 @@ module Privy
         {
           address: String,
           chain: String,
+          environment: Privy::Models::kyx_environment,
           provider: Privy::Models::Wallets::tmmf_provider,
           status: Privy::Models::Wallets::tmmf_provider_wallet_status?,
           wallet_id: String
@@ -15,6 +16,8 @@ module Privy
 
         attr_accessor chain: String
 
+        attr_accessor environment: Privy::Models::kyx_environment
+
         attr_accessor provider: Privy::Models::Wallets::tmmf_provider
 
         attr_accessor status: Privy::Models::Wallets::tmmf_provider_wallet_status?
@@ -24,6 +27,7 @@ module Privy
         def initialize: (
           address: String,
           chain: String,
+          environment: Privy::Models::kyx_environment,
           provider: Privy::Models::Wallets::tmmf_provider,
           status: Privy::Models::Wallets::tmmf_provider_wallet_status?,
           wallet_id: String
@@ -32,6 +36,7 @@ module Privy
         def to_hash: -> {
           address: String,
           chain: String,
+          environment: Privy::Models::kyx_environment,
           provider: Privy::Models::Wallets::tmmf_provider,
           status: Privy::Models::Wallets::tmmf_provider_wallet_status?,
           wallet_id: String

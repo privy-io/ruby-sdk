@@ -416,6 +416,37 @@ module Privy
       )
       end
 
+      # Create an intent to update the value or name of a condition set item in place.
+      # The intent must be authorized by the condition set owner before it can be
+      # executed.
+      sig do
+        params(
+          condition_set_item_id: String,
+          condition_set_id: String,
+          name: T.nilable(String),
+          value: String,
+          privy_request_expiry: String,
+          request_options: Privy::RequestOptions::OrHash
+        ).returns(Privy::ConditionSetItemUpdateIntentResponse)
+      end
+      def update_condition_set_item(
+        # Path param
+        condition_set_item_id,
+        # Path param
+        condition_set_id:,
+        # Body param: New label for the item, unique within the condition set ignoring
+        # case, or `null` to remove it.
+        name: nil,
+        # Body param: New value for the item, which must not already exist in the
+        # condition set.
+        value: nil,
+        # Header param: Request expiry. Value is a Unix timestamp in milliseconds
+        # representing the deadline by which the request must be processed.
+        privy_request_expiry: nil,
+        request_options: {}
+      )
+      end
+
       # Create an intent to replace all items in a condition set. The intent must be
       # authorized by the condition set owner before it can be executed.
       sig do
@@ -603,9 +634,8 @@ module Privy
         additional_signers: nil,
         # Body param: A human-readable label for the wallet. Set to null to clear.
         display_name: nil,
-        # Body param: A customer-provided identifier for mapping to external systems.
-        # URL-safe characters only ([a-zA-Z0-9_-]), max 64 chars. Write-once: cannot be
-        # changed once set.
+        # Body param: A customer-provided identifier for mapping the wallet to an external
+        # system. Write-once: cannot be changed once set.
         external_id: nil,
         # Body param: The owner of the resource, specified as a Privy user ID, a P-256
         # public key, or null to remove the current owner.

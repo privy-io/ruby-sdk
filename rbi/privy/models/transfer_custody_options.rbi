@@ -12,7 +12,7 @@ module Privy
       # initiation data. Captures how the payment was initiated (channel and subchannel)
       # and whether Strong Customer Authentication was applied or which SCA exemption
       # was used.
-      sig { returns(Privy::TransferInitiation) }
+      sig { returns(T.nilable(Privy::TransferInitiation)) }
       attr_reader :initiation
 
       sig { params(initiation: Privy::TransferInitiation::OrHash).void }
@@ -29,7 +29,7 @@ module Privy
         # initiation data. Captures how the payment was initiated (channel and subchannel)
         # and whether Strong Customer Authentication was applied or which SCA exemption
         # was used.
-        initiation:
+        initiation: nil
       )
       end
 

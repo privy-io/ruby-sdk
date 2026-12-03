@@ -13,6 +13,10 @@ module Privy
         sig { returns(String) }
         attr_accessor :chain
 
+        # Provider environment (production or sandbox).
+        sig { returns(Privy::KyxEnvironment::TaggedSymbol) }
+        attr_accessor :environment
+
         # Fund ticker, e.g. "WTGXX". Case-insensitive.
         sig { returns(String) }
         attr_accessor :fund
@@ -64,6 +68,7 @@ module Privy
         sig do
           params(
             chain: String,
+            environment: Privy::KyxEnvironment::OrSymbol,
             fund: String,
             nav_date: T.nilable(String),
             nav_usd: T.nilable(String),
@@ -85,6 +90,8 @@ module Privy
         def self.new(
           # Chain the fund is held on, e.g. "ethereum_sepolia".
           chain:,
+          # Provider environment (production or sandbox).
+          environment:,
           # Fund ticker, e.g. "WTGXX". Case-insensitive.
           fund:,
           # Publication date of the NAV, e.g. "2026-09-25", or null without one or when the
@@ -116,6 +123,7 @@ module Privy
           override.returns(
             {
               chain: String,
+              environment: Privy::KyxEnvironment::TaggedSymbol,
               fund: String,
               nav_date: T.nilable(String),
               nav_usd: T.nilable(String),

@@ -35,6 +35,12 @@ module Privy
         #   @return [String]
         required :withdraw_asset, String
 
+        # @!attribute environment
+        #   Provider environment (production or sandbox).
+        #
+        #   @return [Symbol, Privy::Models::KyxEnvironment, nil]
+        optional :environment, enum: -> { Privy::KyxEnvironment }
+
         # @!attribute nonce
         #   Unique caller-generated nonce used to prevent replaying a signed wallet action
         #   request. Must be at least 24 characters (e.g. a cuid2 or UUID).
@@ -48,7 +54,7 @@ module Privy
         #   @return [String, nil]
         optional :reference_id, String
 
-        # @!method initialize(chain:, fund:, order_type:, shares:, withdraw_asset:, nonce: nil, reference_id: nil)
+        # @!method initialize(chain:, fund:, order_type:, shares:, withdraw_asset:, environment: nil, nonce: nil, reference_id: nil)
         #   Some parameter documentations has been truncated, see
         #   {Privy::Models::Wallets::TmmfWithdrawRequestBody} for more details.
         #
@@ -63,6 +69,8 @@ module Privy
         #   @param shares [String] A positive decimal amount in the asset's standard unit, e.g. "1000.00".
         #
         #   @param withdraw_asset [String] Currency symbol, e.g. "USDC". Case-insensitive.
+        #
+        #   @param environment [Symbol, Privy::Models::KyxEnvironment] Provider environment (production or sandbox).
         #
         #   @param nonce [String] Unique caller-generated nonce used to prevent replaying a signed wallet action r
         #

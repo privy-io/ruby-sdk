@@ -10,9 +10,9 @@ module Privy
 
       # @!attribute request_details
       #   The original condition set item request. Method is POST (add items), PUT
-      #   (replace items), or DELETE (delete an item)
+      #   (replace items), PATCH (update an item), or DELETE (delete an item)
       #
-      #   @return [Privy::Models::ConditionSetItemIntentCreateRequestDetails, Privy::Models::ConditionSetItemIntentUpdateRequestDetails, Privy::Models::ConditionSetItemIntentDeleteRequestDetails]
+      #   @return [Privy::Models::ConditionSetItemIntentCreateRequestDetails, Privy::Models::ConditionSetItemIntentUpdateRequestDetails, Privy::Models::ConditionSetItemIntentPatchRequestDetails, Privy::Models::ConditionSetItemIntentDeleteRequestDetails]
       required :request_details, union: -> { Privy::ConditionSetItemIntentRequestDetails }
 
       # @!attribute action_result
@@ -42,7 +42,7 @@ module Privy
       #
       #   @param intent_type [Symbol, Privy::Models::ConditionSetItemIntentResponse::IntentType]
       #
-      #   @param request_details [Privy::Models::ConditionSetItemIntentCreateRequestDetails, Privy::Models::ConditionSetItemIntentUpdateRequestDetails, Privy::Models::ConditionSetItemIntentDeleteRequestDetails] The original condition set item request. Method is POST (add items), PUT (replac
+      #   @param request_details [Privy::Models::ConditionSetItemIntentCreateRequestDetails, Privy::Models::ConditionSetItemIntentUpdateRequestDetails, Privy::Models::ConditionSetItemIntentPatchRequestDetails, Privy::Models::ConditionSetItemIntentDeleteRequestDetails] The original condition set item request. Method is POST (add items), PUT (replac
       #
       #   @param action_result [Privy::Models::BaseActionResult] Result of condition set item execution (only present if status is 'executed' or
       #

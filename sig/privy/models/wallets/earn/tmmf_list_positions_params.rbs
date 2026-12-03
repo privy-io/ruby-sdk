@@ -7,6 +7,7 @@ module Privy
             wallet_id: String,
             chain: String,
             cursor: String,
+            environment: Privy::Models::kyx_environment,
             fund: String,
             limit: Integer,
             provider: Privy::Models::Wallets::tmmf_provider
@@ -27,6 +28,12 @@ module Privy
 
           def cursor=: (String) -> String
 
+          attr_reader environment: Privy::Models::kyx_environment?
+
+          def environment=: (
+            Privy::Models::kyx_environment
+          ) -> Privy::Models::kyx_environment
+
           attr_reader fund: String?
 
           def fund=: (String) -> String
@@ -45,6 +52,7 @@ module Privy
             wallet_id: String,
             ?chain: String,
             ?cursor: String,
+            ?environment: Privy::Models::kyx_environment,
             ?fund: String,
             ?limit: Integer,
             ?provider: Privy::Models::Wallets::tmmf_provider,
@@ -55,6 +63,7 @@ module Privy
             wallet_id: String,
             chain: String,
             cursor: String,
+            environment: Privy::Models::kyx_environment,
             fund: String,
             limit: Integer,
             provider: Privy::Models::Wallets::tmmf_provider,

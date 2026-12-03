@@ -25,16 +25,21 @@ module Privy
           )
         end
 
+        # Some parameter documentations has been truncated, see
+        # {Privy::Models::Users::KYCInitiateLinksParams} for more details.
+        #
         # Generates a hosted KYC link for the user and returns the current KYC status
         # snapshot.
         #
-        # @overload initiate_links(user_id, provider:, client_agreement_id: nil, email: nil, endorsements: nil, environment: nil, redirect_uri: nil, request_options: {})
+        # @overload initiate_links(user_id, provider:, client_agreement_id: nil, collect: nil, email: nil, endorsements: nil, environment: nil, redirect_uri: nil, request_options: {})
         #
         # @param user_id [String] The ID of the user.
         #
         # @param provider [Symbol, Privy::Models::KyxProvider] KYC/KYB provider identifier.
         #
         # @param client_agreement_id [String] Client-side agreement ID for ToS acceptance.
+        #
+        # @param collect [Symbol, Privy::Models::KYCLinkCollect] What a hosted KYC link collects. `incomplete_only` limits it to what the provide
         #
         # @param email [String] Email address for the KYC session.
         #

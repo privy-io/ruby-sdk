@@ -15,6 +15,13 @@ module Privy
       #   @return [String, nil]
       optional :client_agreement_id, String
 
+      # @!attribute collect
+      #   What a hosted KYC link collects. `incomplete_only` limits it to what the
+      #   provider still needs.
+      #
+      #   @return [Symbol, Privy::Models::KYCLinkCollect, nil]
+      optional :collect, enum: -> { Privy::KYCLinkCollect }
+
       # @!attribute email
       #   Email address for the KYC session.
       #
@@ -39,12 +46,17 @@ module Privy
       #   @return [String, nil]
       optional :redirect_uri, String
 
-      # @!method initialize(provider:, client_agreement_id: nil, email: nil, endorsements: nil, environment: nil, redirect_uri: nil)
+      # @!method initialize(provider:, client_agreement_id: nil, collect: nil, email: nil, endorsements: nil, environment: nil, redirect_uri: nil)
+      #   Some parameter documentations has been truncated, see
+      #   {Privy::Models::KYCLinksRequestBody} for more details.
+      #
       #   Request body for initiating a hosted KYC flow.
       #
       #   @param provider [Symbol, Privy::Models::KyxProvider] KYC/KYB provider identifier.
       #
       #   @param client_agreement_id [String] Client-side agreement ID for ToS acceptance.
+      #
+      #   @param collect [Symbol, Privy::Models::KYCLinkCollect] What a hosted KYC link collects. `incomplete_only` limits it to what the provide
       #
       #   @param email [String] Email address for the KYC session.
       #

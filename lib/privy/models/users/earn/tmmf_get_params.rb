@@ -15,6 +15,12 @@ module Privy
           #   @return [String]
           required :user_id, String
 
+          # @!attribute environment
+          #   Provider environment. Defaults to sandbox.
+          #
+          #   @return [Symbol, Privy::Models::KyxEnvironment, nil]
+          optional :environment, enum: -> { Privy::KyxEnvironment }
+
           # @!attribute provider
           #   The fund provider.
           #
@@ -39,8 +45,10 @@ module Privy
           #   @return [Integer, nil]
           optional :wallets_limit, Integer
 
-          # @!method initialize(user_id:, provider: nil, wallet_id: nil, wallets_cursor: nil, wallets_limit: nil, request_options: {})
+          # @!method initialize(user_id:, environment: nil, provider: nil, wallet_id: nil, wallets_cursor: nil, wallets_limit: nil, request_options: {})
           #   @param user_id [String] ID of the Privy user.
+          #
+          #   @param environment [Symbol, Privy::Models::KyxEnvironment] Provider environment. Defaults to sandbox.
           #
           #   @param provider [Symbol, String, Privy::Models::Wallets::TmmfProvider] The fund provider.
           #

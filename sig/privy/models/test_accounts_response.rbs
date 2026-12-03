@@ -1,13 +1,22 @@
 module Privy
   module Models
-    type test_accounts_response = { data: ::Array[Privy::TestAccount] }
+    type test_accounts_response =
+      { data: ::Array[Privy::TestAccount], max_test_accounts: Integer }
 
     class TestAccountsResponse < Privy::Internal::Type::BaseModel
       attr_accessor data: ::Array[Privy::TestAccount]
 
-      def initialize: (data: ::Array[Privy::TestAccount]) -> void
+      attr_accessor max_test_accounts: Integer
 
-      def to_hash: -> { data: ::Array[Privy::TestAccount] }
+      def initialize: (
+        data: ::Array[Privy::TestAccount],
+        max_test_accounts: Integer
+      ) -> void
+
+      def to_hash: -> {
+        data: ::Array[Privy::TestAccount],
+        max_test_accounts: Integer
+      }
     end
   end
 end

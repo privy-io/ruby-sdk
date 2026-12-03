@@ -88,9 +88,8 @@ module Privy
         optional :display_name, String
 
         # @!attribute external_id
-        #   A customer-provided identifier for mapping to external systems. URL-safe
-        #   characters only ([a-zA-Z0-9_-]), max 64 chars. Write-once: cannot be changed
-        #   after creation.
+        #   A customer-provided identifier for mapping the wallet to an external system.
+        #   Write-once: cannot be changed once set.
         #
         #   @return [String, nil]
         optional :external_id, String
@@ -111,7 +110,7 @@ module Privy
         #
         #   @param display_name [String] A human-readable label for the wallet.
         #
-        #   @param external_id [String] A customer-provided identifier for mapping to external systems. URL-safe charact
+        #   @param external_id [String] A customer-provided identifier for mapping the wallet to an external system. Wri
         #
         #   @param policy_ids [Array<String>] An optional list of up to one policy ID to enforce on the wallet.
       end

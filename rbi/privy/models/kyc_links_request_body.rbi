@@ -19,6 +19,14 @@ module Privy
       sig { params(client_agreement_id: String).void }
       attr_writer :client_agreement_id
 
+      # What a hosted KYC link collects. `incomplete_only` limits it to what the
+      # provider still needs.
+      sig { returns(T.nilable(Privy::KYCLinkCollect::OrSymbol)) }
+      attr_reader :collect
+
+      sig { params(collect: Privy::KYCLinkCollect::OrSymbol).void }
+      attr_writer :collect
+
       # Email address for the KYC session.
       sig { returns(T.nilable(String)) }
       attr_reader :email
@@ -52,6 +60,7 @@ module Privy
         params(
           provider: Privy::KyxProvider::OrSymbol,
           client_agreement_id: String,
+          collect: Privy::KYCLinkCollect::OrSymbol,
           email: String,
           endorsements: T::Array[String],
           environment: Privy::KyxEnvironment::OrSymbol,
@@ -63,6 +72,9 @@ module Privy
         provider:,
         # Client-side agreement ID for ToS acceptance.
         client_agreement_id: nil,
+        # What a hosted KYC link collects. `incomplete_only` limits it to what the
+        # provider still needs.
+        collect: nil,
         # Email address for the KYC session.
         email: nil,
         # Endorsements to request during KYC.
@@ -79,6 +91,7 @@ module Privy
           {
             provider: Privy::KyxProvider::OrSymbol,
             client_agreement_id: String,
+            collect: Privy::KYCLinkCollect::OrSymbol,
             email: String,
             endorsements: T::Array[String],
             environment: Privy::KyxEnvironment::OrSymbol,

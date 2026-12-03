@@ -465,6 +465,51 @@ module Privy
       end
 
       # Some parameter documentations has been truncated, see
+      # {Privy::Models::IntentUpdateConditionSetItemParams} for more details.
+      #
+      # Create an intent to update the value or name of a condition set item in place.
+      # The intent must be authorized by the condition set owner before it can be
+      # executed.
+      #
+      # @overload update_condition_set_item(condition_set_item_id, condition_set_id:, name: nil, value: nil, privy_request_expiry: nil, request_options: {})
+      #
+      # @param condition_set_item_id [String] Path param
+      #
+      # @param condition_set_id [String] Path param
+      #
+      # @param name [String, nil] Body param: New label for the item, unique within the condition set ignoring cas
+      #
+      # @param value [String] Body param: New value for the item, which must not already exist in the conditio
+      #
+      # @param privy_request_expiry [String] Header param: Request expiry. Value is a Unix timestamp in milliseconds represen
+      #
+      # @param request_options [Privy::RequestOptions, Hash{Symbol=>Object}, nil]
+      #
+      # @return [Privy::Models::ConditionSetItemUpdateIntentResponse]
+      #
+      # @see Privy::Models::IntentUpdateConditionSetItemParams
+      def update_condition_set_item(condition_set_item_id, params)
+        parsed, options = Privy::IntentUpdateConditionSetItemParams.dump_request(params)
+        condition_set_id =
+          parsed.delete(:condition_set_id) do
+            raise ArgumentError.new("missing required path argument #{_1}")
+          end
+        header_params = {privy_request_expiry: "privy-request-expiry"}
+        @client.request(
+          method: :patch,
+          path: [
+            "v1/intents/condition_sets/%1$s/condition_set_items/%2$s",
+            condition_set_id,
+            condition_set_item_id
+          ],
+          headers: parsed.slice(*header_params.keys).transform_keys(header_params),
+          body: parsed.except(*header_params.keys),
+          model: Privy::ConditionSetItemUpdateIntentResponse,
+          options: options
+        )
+      end
+
+      # Some parameter documentations has been truncated, see
       # {Privy::Models::IntentUpdateConditionSetItemsParams} for more details.
       #
       # Create an intent to replace all items in a condition set. The intent must be
@@ -633,7 +678,7 @@ module Privy
       #
       # @param display_name [String, nil] Body param: A human-readable label for the wallet. Set to null to clear.
       #
-      # @param external_id [String] Body param: A customer-provided identifier for mapping to external systems. URL-
+      # @param external_id [String] Body param: A customer-provided identifier for mapping the wallet to an external
       #
       # @param owner [Privy::Models::OwnerInputUser, Privy::Models::OwnerInputPublicKey, nil] Body param: The owner of the resource, specified as a Privy user ID, a P-256 pub
       #

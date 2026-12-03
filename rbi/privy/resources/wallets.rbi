@@ -63,9 +63,8 @@ module Privy
         display_name: nil,
         # Body param: Request body for assigning an entity to a wallet.
         entity: nil,
-        # Body param: A customer-provided identifier for mapping to external systems.
-        # URL-safe characters only ([a-zA-Z0-9_-]), max 64 chars. Write-once: cannot be
-        # changed after creation.
+        # Body param: A customer-provided identifier for mapping the wallet to an external
+        # system. Write-once: cannot be changed once set.
         external_id: nil,
         # Body param: The owner of the resource, specified as a Privy user ID, a P-256
         # public key, or null to remove the current owner.
@@ -111,9 +110,8 @@ module Privy
         additional_signers: nil,
         # Body param: A human-readable label for the wallet. Set to null to clear.
         display_name: nil,
-        # Body param: A customer-provided identifier for mapping to external systems.
-        # URL-safe characters only ([a-zA-Z0-9_-]), max 64 chars. Write-once: cannot be
-        # changed once set.
+        # Body param: A customer-provided identifier for mapping the wallet to an external
+        # system. Write-once: cannot be changed once set.
         external_id: nil,
         # Body param: The owner of the resource, specified as a Privy user ID, a P-256
         # public key, or null to remove the current owner.
@@ -226,9 +224,8 @@ module Privy
         display_name: nil,
         # Request body for assigning an entity to a wallet.
         entity: nil,
-        # A customer-provided identifier for mapping to external systems. URL-safe
-        # characters only ([a-zA-Z0-9_-]), max 64 chars. Write-once: cannot be changed
-        # after creation.
+        # A customer-provided identifier for mapping the wallet to an external system.
+        # Write-once: cannot be changed once set.
         external_id: nil,
         # The owner of the resource, specified as a Privy user ID, a P-256 public key, or
         # null to remove the current owner.

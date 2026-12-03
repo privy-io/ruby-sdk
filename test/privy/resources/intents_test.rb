@@ -230,6 +230,20 @@ class Privy::Test::Resources::IntentsTest < Privy::Test::ResourceTest
     end
   end
 
+  def test_update_condition_set_item_required_params
+    skip("Mock server tests are disabled")
+
+    response =
+      @privy_api.intents.update_condition_set_item(
+        "xxxxxxxxxxxxxxxxxxxxxxxx",
+        condition_set_id: "xxxxxxxxxxxxxxxxxxxxxxxx"
+      )
+
+    assert_pattern do
+      response => Privy::ConditionSetItemUpdateIntentResponse
+    end
+  end
+
   def test_update_condition_set_items_required_params
     skip("Mock server tests are disabled")
 

@@ -13,7 +13,7 @@ module Privy
           # delivery of the shares as a wallet action. The wallet owner or signers authorize
           # the request.
           #
-          # @overload deposit(wallet_id, amount:, chain:, deposit_asset:, fund:, order_type:, nonce: nil, reference_id: nil, privy_authorization_signature: nil, privy_idempotency_key: nil, privy_request_expiry: nil, request_options: {})
+          # @overload deposit(wallet_id, amount:, chain:, deposit_asset:, fund:, order_type:, environment: nil, nonce: nil, reference_id: nil, privy_authorization_signature: nil, privy_idempotency_key: nil, privy_request_expiry: nil, request_options: {})
           #
           # @param wallet_id [String] Path param: ID of the wallet.
           #
@@ -26,6 +26,8 @@ module Privy
           # @param fund [String] Body param: Fund ticker, e.g. "WTGXX". Case-insensitive.
           #
           # @param order_type [Symbol, Privy::Models::Wallets::TmmfOrderType] Body param: How a tMMF order fills: `secondary` from the provider pool in minute
+          #
+          # @param environment [Symbol, Privy::Models::KyxEnvironment] Body param: Provider environment (production or sandbox).
           #
           # @param nonce [String] Body param: Unique caller-generated nonce used to prevent replaying a signed wal
           #
@@ -63,13 +65,15 @@ module Privy
           # Returns a page of the wallet's tMMF positions for all providers: shares, their
           # USD value at the latest NAV, pending dividends, and pending orders.
           #
-          # @overload list_positions(wallet_id, chain: nil, cursor: nil, fund: nil, limit: nil, provider: nil, request_options: {})
+          # @overload list_positions(wallet_id, chain: nil, cursor: nil, environment: nil, fund: nil, limit: nil, provider: nil, request_options: {})
           #
           # @param wallet_id [String] ID of the wallet.
           #
           # @param chain [String] Chain the fund is held on, e.g. "ethereum_sepolia".
           #
           # @param cursor [String] Cursor returned by the previous page.
+          #
+          # @param environment [Symbol, Privy::Models::KyxEnvironment] Provider environment. Defaults to sandbox.
           #
           # @param fund [String] Fund ticker, e.g. "WTGXX". Case-insensitive.
           #
@@ -98,13 +102,15 @@ module Privy
           # approved the wallet's user, e.g. an organization; the response reports whether
           # it also approved the wallet.
           #
-          # @overload register(wallet_id, chain:, provider:, request_options: {})
+          # @overload register(wallet_id, chain:, provider:, environment: nil, request_options: {})
           #
           # @param wallet_id [String] ID of the wallet.
           #
           # @param chain [String] Chain the fund is held on, e.g. "ethereum_sepolia".
           #
           # @param provider [Symbol, String, Privy::Models::Wallets::TmmfProvider] The fund provider.
+          #
+          # @param environment [Symbol, Privy::Models::KyxEnvironment] Provider environment (production or sandbox).
           #
           # @param request_options [Privy::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -129,7 +135,7 @@ module Privy
           # delivery of `withdraw_asset` as a wallet action. The wallet owner or signers
           # authorize the request.
           #
-          # @overload withdraw(wallet_id, chain:, fund:, order_type:, shares:, withdraw_asset:, nonce: nil, reference_id: nil, privy_authorization_signature: nil, privy_idempotency_key: nil, privy_request_expiry: nil, request_options: {})
+          # @overload withdraw(wallet_id, chain:, fund:, order_type:, shares:, withdraw_asset:, environment: nil, nonce: nil, reference_id: nil, privy_authorization_signature: nil, privy_idempotency_key: nil, privy_request_expiry: nil, request_options: {})
           #
           # @param wallet_id [String] Path param: ID of the wallet.
           #
@@ -142,6 +148,8 @@ module Privy
           # @param shares [String] Body param: A positive decimal amount in the asset's standard unit, e.g. "1000.0
           #
           # @param withdraw_asset [String] Body param: Currency symbol, e.g. "USDC". Case-insensitive.
+          #
+          # @param environment [Symbol, Privy::Models::KyxEnvironment] Body param: Provider environment (production or sandbox).
           #
           # @param nonce [String] Body param: Unique caller-generated nonce used to prevent replaying a signed wal
           #

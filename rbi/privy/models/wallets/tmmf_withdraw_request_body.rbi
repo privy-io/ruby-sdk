@@ -33,6 +33,13 @@ module Privy
         sig { returns(String) }
         attr_accessor :withdraw_asset
 
+        # Provider environment (production or sandbox).
+        sig { returns(T.nilable(Privy::KyxEnvironment::OrSymbol)) }
+        attr_reader :environment
+
+        sig { params(environment: Privy::KyxEnvironment::OrSymbol).void }
+        attr_writer :environment
+
         # Unique caller-generated nonce used to prevent replaying a signed wallet action
         # request. Must be at least 24 characters (e.g. a cuid2 or UUID).
         sig { returns(T.nilable(String)) }
@@ -56,6 +63,7 @@ module Privy
             order_type: Privy::Wallets::TmmfOrderType::OrSymbol,
             shares: String,
             withdraw_asset: String,
+            environment: Privy::KyxEnvironment::OrSymbol,
             nonce: String,
             reference_id: String
           ).returns(T.attached_class)
@@ -72,6 +80,8 @@ module Privy
           shares:,
           # Currency symbol, e.g. "USDC". Case-insensitive.
           withdraw_asset:,
+          # Provider environment (production or sandbox).
+          environment: nil,
           # Unique caller-generated nonce used to prevent replaying a signed wallet action
           # request. Must be at least 24 characters (e.g. a cuid2 or UUID).
           nonce: nil,
@@ -88,6 +98,7 @@ module Privy
               order_type: Privy::Wallets::TmmfOrderType::OrSymbol,
               shares: String,
               withdraw_asset: String,
+              environment: Privy::KyxEnvironment::OrSymbol,
               nonce: String,
               reference_id: String
             }

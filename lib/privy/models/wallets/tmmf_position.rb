@@ -10,6 +10,12 @@ module Privy
         #   @return [String]
         required :chain, String
 
+        # @!attribute environment
+        #   Provider environment (production or sandbox).
+        #
+        #   @return [Symbol, Privy::Models::KyxEnvironment]
+        required :environment, enum: -> { Privy::KyxEnvironment }
+
         # @!attribute fund
         #   Fund ticker, e.g. "WTGXX". Case-insensitive.
         #
@@ -75,7 +81,7 @@ module Privy
         #   @return [String, nil]
         required :total_position_value_usd, String, nil?: true
 
-        # @!method initialize(chain:, fund:, nav_date:, nav_usd:, pending_dividends_usd:, pending_orders:, pending_since:, provider:, share_value_usd:, shares:, total_position_value_usd:)
+        # @!method initialize(chain:, environment:, fund:, nav_date:, nav_usd:, pending_dividends_usd:, pending_orders:, pending_since:, provider:, share_value_usd:, shares:, total_position_value_usd:)
         #   Some parameter documentations has been truncated, see
         #   {Privy::Models::Wallets::TmmfPosition} for more details.
         #
@@ -83,6 +89,8 @@ module Privy
         #   null when that call fails.
         #
         #   @param chain [String] Chain the fund is held on, e.g. "ethereum_sepolia".
+        #
+        #   @param environment [Symbol, Privy::Models::KyxEnvironment] Provider environment (production or sandbox).
         #
         #   @param fund [String] Fund ticker, e.g. "WTGXX". Case-insensitive.
         #

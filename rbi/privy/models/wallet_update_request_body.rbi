@@ -23,9 +23,8 @@ module Privy
       sig { returns(T.nilable(String)) }
       attr_accessor :display_name
 
-      # A customer-provided identifier for mapping to external systems. URL-safe
-      # characters only ([a-zA-Z0-9_-]), max 64 chars. Write-once: cannot be changed
-      # once set.
+      # A customer-provided identifier for mapping the wallet to an external system.
+      # Write-once: cannot be changed once set.
       sig { returns(T.nilable(String)) }
       attr_reader :external_id
 
@@ -73,9 +72,8 @@ module Privy
         additional_signers: nil,
         # A human-readable label for the wallet. Set to null to clear.
         display_name: nil,
-        # A customer-provided identifier for mapping to external systems. URL-safe
-        # characters only ([a-zA-Z0-9_-]), max 64 chars. Write-once: cannot be changed
-        # once set.
+        # A customer-provided identifier for mapping the wallet to an external system.
+        # Write-once: cannot be changed once set.
         external_id: nil,
         # The owner of the resource, specified as a Privy user ID, a P-256 public key, or
         # null to remove the current owner.

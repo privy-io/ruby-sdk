@@ -35,9 +35,8 @@ module Privy
       optional :entity, -> { Privy::WalletEntityAssignmentRequestBody }
 
       # @!attribute external_id
-      #   A customer-provided identifier for mapping to external systems. URL-safe
-      #   characters only ([a-zA-Z0-9_-]), max 64 chars. Write-once: cannot be changed
-      #   after creation.
+      #   A customer-provided identifier for mapping the wallet to an external system.
+      #   Write-once: cannot be changed once set.
       #
       #   @return [String, nil]
       optional :external_id, String
@@ -79,7 +78,7 @@ module Privy
       #
       #   @param entity [Privy::Models::WalletEntityAssignmentRequestBody] Request body for assigning an entity to a wallet.
       #
-      #   @param external_id [String] A customer-provided identifier for mapping to external systems. URL-safe charact
+      #   @param external_id [String] A customer-provided identifier for mapping the wallet to an external system. Wri
       #
       #   @param owner [Privy::Models::OwnerInputUser, Privy::Models::OwnerInputPublicKey, nil] The owner of the resource, specified as a Privy user ID, a P-256 public key, or
       #

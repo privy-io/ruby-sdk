@@ -21,6 +21,12 @@ module Privy
       #   @return [Integer]
       required :created_at, Integer
 
+      # @!attribute environment
+      #   Provider environment (production or sandbox).
+      #
+      #   @return [Symbol, Privy::Models::KyxEnvironment]
+      required :environment, enum: -> { Privy::KyxEnvironment }
+
       # @!attribute event_id
       #   The ID of this event, stable across repeat deliveries so clients can deduplicate
       #   on it.
@@ -79,7 +85,7 @@ module Privy
       #   @return [Integer, nil]
       optional :sequence, Integer
 
-      # @!method initialize(address:, chain:, created_at:, event_id:, provider:, status:, type:, updated_at:, user_id:, wallet_id:, emitted_at: nil, sequence: nil)
+      # @!method initialize(address:, chain:, created_at:, environment:, event_id:, provider:, status:, type:, updated_at:, user_id:, wallet_id:, emitted_at: nil, sequence: nil)
       #   Some parameter documentations has been truncated, see
       #   {Privy::Models::TmmfWalletUpdatedWebhookPayload} for more details.
       #
@@ -91,6 +97,8 @@ module Privy
       #   @param chain [String] Chain the fund is held on, e.g. "ethereum_sepolia".
       #
       #   @param created_at [Integer] Unix timestamp in milliseconds when the wallet registration was created.
+      #
+      #   @param environment [Symbol, Privy::Models::KyxEnvironment] Provider environment (production or sandbox).
       #
       #   @param event_id [String] The ID of this event, stable across repeat deliveries so clients can deduplicate
       #

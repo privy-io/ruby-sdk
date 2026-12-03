@@ -16,6 +16,12 @@ module Privy
         #   @return [String]
         required :chain, String
 
+        # @!attribute environment
+        #   Provider environment (production or sandbox).
+        #
+        #   @return [Symbol, Privy::Models::KyxEnvironment]
+        required :environment, enum: -> { Privy::KyxEnvironment }
+
         # @!attribute provider
         #   The fund provider.
         #
@@ -35,7 +41,7 @@ module Privy
         #   @return [String]
         required :wallet_id, String
 
-        # @!method initialize(address:, chain:, provider:, status:, wallet_id:)
+        # @!method initialize(address:, chain:, environment:, provider:, status:, wallet_id:)
         #   Some parameter documentations has been truncated, see
         #   {Privy::Models::Wallets::TmmfUserWalletResponse} for more details.
         #
@@ -44,6 +50,8 @@ module Privy
         #   @param address [String] Blockchain address of the registered wallet.
         #
         #   @param chain [String] Chain the fund is held on, e.g. "ethereum_sepolia".
+        #
+        #   @param environment [Symbol, Privy::Models::KyxEnvironment] Provider environment (production or sandbox).
         #
         #   @param provider [Symbol, String, Privy::Models::Wallets::TmmfProvider] The fund provider.
         #

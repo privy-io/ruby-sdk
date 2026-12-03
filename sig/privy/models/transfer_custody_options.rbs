@@ -3,9 +3,11 @@ module Privy
     type transfer_custody_options = { initiation: Privy::TransferInitiation }
 
     class TransferCustodyOptions < Privy::Internal::Type::BaseModel
-      attr_accessor initiation: Privy::TransferInitiation
+      attr_reader initiation: Privy::TransferInitiation?
 
-      def initialize: (initiation: Privy::TransferInitiation) -> void
+      def initiation=: (Privy::TransferInitiation) -> Privy::TransferInitiation
+
+      def initialize: (?initiation: Privy::TransferInitiation) -> void
 
       def to_hash: -> { initiation: Privy::TransferInitiation }
     end

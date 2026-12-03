@@ -35,6 +35,12 @@ module Privy
         #   @return [Symbol, Privy::Models::Wallets::TmmfOrderType]
         required :order_type, enum: -> { Privy::Wallets::TmmfOrderType }
 
+        # @!attribute environment
+        #   Provider environment (production or sandbox).
+        #
+        #   @return [Symbol, Privy::Models::KyxEnvironment, nil]
+        optional :environment, enum: -> { Privy::KyxEnvironment }
+
         # @!attribute nonce
         #   Unique caller-generated nonce used to prevent replaying a signed wallet action
         #   request. Must be at least 24 characters (e.g. a cuid2 or UUID).
@@ -48,7 +54,7 @@ module Privy
         #   @return [String, nil]
         optional :reference_id, String
 
-        # @!method initialize(amount:, chain:, deposit_asset:, fund:, order_type:, nonce: nil, reference_id: nil)
+        # @!method initialize(amount:, chain:, deposit_asset:, fund:, order_type:, environment: nil, nonce: nil, reference_id: nil)
         #   Some parameter documentations has been truncated, see
         #   {Privy::Models::Wallets::TmmfDepositRequestBody} for more details.
         #
@@ -63,6 +69,8 @@ module Privy
         #   @param fund [String] Fund ticker, e.g. "WTGXX". Case-insensitive.
         #
         #   @param order_type [Symbol, Privy::Models::Wallets::TmmfOrderType] How a tMMF order fills: `secondary` from the provider pool in minutes, or `prima
+        #
+        #   @param environment [Symbol, Privy::Models::KyxEnvironment] Provider environment (production or sandbox).
         #
         #   @param nonce [String] Unique caller-generated nonce used to prevent replaying a signed wallet action r
         #

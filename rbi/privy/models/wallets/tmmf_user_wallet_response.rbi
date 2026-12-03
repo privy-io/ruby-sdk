@@ -20,6 +20,10 @@ module Privy
         sig { returns(String) }
         attr_accessor :chain
 
+        # Provider environment (production or sandbox).
+        sig { returns(Privy::KyxEnvironment::TaggedSymbol) }
+        attr_accessor :environment
+
         # The fund provider.
         sig { returns(Privy::Wallets::TmmfProvider::Variants) }
         attr_accessor :provider
@@ -40,6 +44,7 @@ module Privy
           params(
             address: String,
             chain: String,
+            environment: Privy::KyxEnvironment::OrSymbol,
             provider: T.any(Privy::Wallets::TmmfProvider::OrSymbol, String),
             status:
               T.nilable(
@@ -56,6 +61,8 @@ module Privy
           address:,
           # Chain the fund is held on, e.g. "ethereum_sepolia".
           chain:,
+          # Provider environment (production or sandbox).
+          environment:,
           # The fund provider.
           provider:,
           # A registered wallet's status with its tMMF provider, read live from the
@@ -71,6 +78,7 @@ module Privy
             {
               address: String,
               chain: String,
+              environment: Privy::KyxEnvironment::TaggedSymbol,
               provider: Privy::Wallets::TmmfProvider::Variants,
               status:
                 T.nilable(Privy::Wallets::TmmfProviderWalletStatus::Variants),

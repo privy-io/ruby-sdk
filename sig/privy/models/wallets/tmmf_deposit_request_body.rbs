@@ -8,6 +8,7 @@ module Privy
           deposit_asset: String,
           fund: String,
           order_type: Privy::Models::Wallets::tmmf_order_type,
+          environment: Privy::Models::kyx_environment,
           nonce: String,
           reference_id: String
         }
@@ -23,6 +24,12 @@ module Privy
 
         attr_accessor order_type: Privy::Models::Wallets::tmmf_order_type
 
+        attr_reader environment: Privy::Models::kyx_environment?
+
+        def environment=: (
+          Privy::Models::kyx_environment
+        ) -> Privy::Models::kyx_environment
+
         attr_reader nonce: String?
 
         def nonce=: (String) -> String
@@ -37,6 +44,7 @@ module Privy
           deposit_asset: String,
           fund: String,
           order_type: Privy::Models::Wallets::tmmf_order_type,
+          ?environment: Privy::Models::kyx_environment,
           ?nonce: String,
           ?reference_id: String
         ) -> void
@@ -47,6 +55,7 @@ module Privy
           deposit_asset: String,
           fund: String,
           order_type: Privy::Models::Wallets::tmmf_order_type,
+          environment: Privy::Models::kyx_environment,
           nonce: String,
           reference_id: String
         }

@@ -26,6 +26,7 @@ module Privy
             user_id: String,
             provider: Privy::KyxProvider::OrSymbol,
             client_agreement_id: String,
+            collect: Privy::KYCLinkCollect::OrSymbol,
             email: String,
             endorsements: T::Array[String],
             environment: Privy::KyxEnvironment::OrSymbol,
@@ -40,6 +41,9 @@ module Privy
           provider:,
           # Client-side agreement ID for ToS acceptance.
           client_agreement_id: nil,
+          # What a hosted KYC link collects. `incomplete_only` limits it to what the
+          # provider still needs.
+          collect: nil,
           # Email address for the KYC session.
           email: nil,
           # Endorsements to request during KYC.

@@ -9,10 +9,10 @@ module Privy
       #   and whether Strong Customer Authentication was applied or which SCA exemption
       #   was used.
       #
-      #   @return [Privy::Models::TransferInitiation]
-      required :initiation, -> { Privy::TransferInitiation }
+      #   @return [Privy::Models::TransferInitiation, nil]
+      optional :initiation, -> { Privy::TransferInitiation }
 
-      # @!method initialize(initiation:)
+      # @!method initialize(initiation: nil)
       #   Some parameter documentations has been truncated, see
       #   {Privy::Models::TransferCustodyOptions} for more details.
       #

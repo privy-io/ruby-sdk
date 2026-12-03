@@ -34,6 +34,13 @@ module Privy
           sig { params(cursor: String).void }
           attr_writer :cursor
 
+          # Provider environment. Defaults to sandbox.
+          sig { returns(T.nilable(Privy::KyxEnvironment::OrSymbol)) }
+          attr_reader :environment
+
+          sig { params(environment: Privy::KyxEnvironment::OrSymbol).void }
+          attr_writer :environment
+
           # Fund ticker, e.g. "WTGXX". Case-insensitive.
           sig { returns(T.nilable(String)) }
           attr_reader :fund
@@ -67,6 +74,7 @@ module Privy
               wallet_id: String,
               chain: String,
               cursor: String,
+              environment: Privy::KyxEnvironment::OrSymbol,
               fund: String,
               limit: Integer,
               provider: T.any(Privy::Wallets::TmmfProvider::OrSymbol, String),
@@ -80,6 +88,8 @@ module Privy
             chain: nil,
             # Cursor returned by the previous page.
             cursor: nil,
+            # Provider environment. Defaults to sandbox.
+            environment: nil,
             # Fund ticker, e.g. "WTGXX". Case-insensitive.
             fund: nil,
             limit: nil,
@@ -95,6 +105,7 @@ module Privy
                 wallet_id: String,
                 chain: String,
                 cursor: String,
+                environment: Privy::KyxEnvironment::OrSymbol,
                 fund: String,
                 limit: Integer,
                 provider: T.any(Privy::Wallets::TmmfProvider::OrSymbol, String),
