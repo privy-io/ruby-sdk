@@ -182,6 +182,28 @@ module Privy
         )
       end
 
+      # Create an intent to update the value or name of one condition set item.
+      #
+      # @param condition_set_item_id [String]
+      # @param condition_set_id [String]
+      # @param condition_set_item_update_params [Hash] Fields to change (`name:`, `value:`).
+      # @return [Privy::Models::ConditionSetItemUpdateIntentResponse]
+      def update_condition_set_item(
+        condition_set_item_id,
+        condition_set_id:,
+        condition_set_item_update_params:,
+        request_expiry: nil,
+        request_options: nil
+      )
+        params = flat_params(
+          condition_set_item_update_params,
+          request_expiry,
+          request_options,
+          condition_set_id: condition_set_id
+        )
+        super(condition_set_item_id, params)
+      end
+
       # Create an intent to delete a condition set.
       #
       # @param condition_set_id [String]
