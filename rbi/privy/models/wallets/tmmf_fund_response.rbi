@@ -42,7 +42,7 @@ module Privy
         attr_accessor :nav_usd
 
         # The fund provider.
-        sig { returns(T.any(Privy::Wallets::TmmfProvider::OrSymbol, String)) }
+        sig { returns(Privy::Wallets::TmmfProvider::Variants) }
         attr_accessor :provider
 
         # A yield the provider published for a fund, and its date.
@@ -137,7 +137,7 @@ module Privy
               minimum_order_usd: String,
               nav_date: T.nilable(String),
               nav_usd: T.nilable(String),
-              provider: T.any(Privy::Wallets::TmmfProvider::OrSymbol, String),
+              provider: Privy::Wallets::TmmfProvider::Variants,
               seven_day_effective_yield:
                 T.nilable(Privy::Wallets::TmmfFundYield),
               seven_day_yield: T.nilable(Privy::Wallets::TmmfFundYield),

@@ -40,6 +40,32 @@ class Privy::Test::Resources::Wallets::Earn::TmmfTest < Privy::Test::ResourceTes
     end
   end
 
+  def test_fund_details
+    skip("Mock server tests are disabled")
+
+    response = @privy_api.wallets.earn.tmmf.fund_details("WTGXX")
+
+    assert_pattern do
+      response => Privy::Wallets::TmmfFundResponse
+    end
+
+    assert_pattern do
+      response => {
+        expense_ratio: String | nil,
+        fund: String,
+        fund_assets_usd: String | nil,
+        gross_expense_ratio: String | nil,
+        minimum_order_usd: String,
+        nav_date: String | nil,
+        nav_usd: String | nil,
+        provider: Privy::Wallets::TmmfProvider,
+        seven_day_effective_yield: Privy::Wallets::TmmfFundYield | nil,
+        seven_day_yield: Privy::Wallets::TmmfFundYield | nil,
+        trade_terms: Privy::Wallets::TmmfFundTradeTerms | nil
+      }
+    end
+  end
+
   def test_list_positions
     skip("Mock server tests are disabled")
 

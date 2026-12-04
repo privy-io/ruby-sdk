@@ -1,0 +1,46 @@
+module Privy
+  module Models
+    module Wallets
+      module Earn
+        type tmmf_fund_details_params =
+          {
+            fund: String,
+            chain: String,
+            environment: Privy::Models::kyx_environment
+          }
+          & Privy::Internal::Type::request_parameters
+
+        class TmmfFundDetailsParams < Privy::Internal::Type::BaseModel
+          extend Privy::Internal::Type::RequestParameters::Converter
+          include Privy::Internal::Type::RequestParameters
+
+          attr_accessor fund: String
+
+          attr_reader chain: String?
+
+          def chain=: (String) -> String
+
+          attr_reader environment: Privy::Models::kyx_environment?
+
+          def environment=: (
+            Privy::Models::kyx_environment
+          ) -> Privy::Models::kyx_environment
+
+          def initialize: (
+            fund: String,
+            ?chain: String,
+            ?environment: Privy::Models::kyx_environment,
+            ?request_options: Privy::request_opts
+          ) -> void
+
+          def to_hash: -> {
+            fund: String,
+            chain: String,
+            environment: Privy::Models::kyx_environment,
+            request_options: Privy::RequestOptions
+          }
+        end
+      end
+    end
+  end
+end

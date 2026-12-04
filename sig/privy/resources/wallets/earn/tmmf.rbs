@@ -19,6 +19,13 @@ module Privy
             ?request_options: Privy::request_opts
           ) -> Privy::Wallets::TmmfDepositActionResponse
 
+          def fund_details: (
+            String fund,
+            ?chain: String,
+            ?environment: Privy::Models::kyx_environment,
+            ?request_options: Privy::request_opts
+          ) -> Privy::Wallets::TmmfFundResponse
+
           def list_positions: (
             String wallet_id,
             ?chain: String,

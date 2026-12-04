@@ -62,6 +62,34 @@ module Privy
             )
           end
 
+          # Returns a fund's latest NAV, 7-day yields, expense ratios, and minimum order.
+          # With `chain`, it also returns the provider's trade terms and the fund's assets.
+          #
+          # @overload fund_details(fund, chain: nil, environment: nil, request_options: {})
+          #
+          # @param fund [String] Fund ticker, e.g. "WTGXX". Case-insensitive.
+          #
+          # @param chain [String] Chain to return the trade terms for. Without it, trade_terms is null.
+          #
+          # @param environment [Symbol, Privy::Models::KyxEnvironment] Provider environment. Defaults to sandbox.
+          #
+          # @param request_options [Privy::RequestOptions, Hash{Symbol=>Object}, nil]
+          #
+          # @return [Privy::Models::Wallets::TmmfFundResponse]
+          #
+          # @see Privy::Models::Wallets::Earn::TmmfFundDetailsParams
+          def fund_details(fund, params = {})
+            parsed, options = Privy::Wallets::Earn::TmmfFundDetailsParams.dump_request(params)
+            query = Privy::Internal::Util.encode_query_params(parsed)
+            @client.request(
+              method: :get,
+              path: ["v1/earn/tmmf/funds/%1$s", fund],
+              query: query,
+              model: Privy::Wallets::TmmfFundResponse,
+              options: options
+            )
+          end
+
           # Returns a page of the wallet's tMMF positions for all providers: shares, their
           # USD value at the latest NAV, pending dividends, and pending orders.
           #
