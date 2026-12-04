@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.10.0](https://github.com/privy-io/ruby-sdk-private/compare/v0.9.0...v0.10.0) (2026-12-04)
+
+
+### Features
+
+* **api:** api update ([ef04c7c](https://github.com/privy-io/ruby-sdk-private/commit/ef04c7cee3f74fff667e68bcef75cf719e2cb016))
+* **api:** api update ([2ace19c](https://github.com/privy-io/ruby-sdk-private/commit/2ace19cd67ccef5493b655cae72c962a1e245159))
+* **api:** api update ([43a3cf3](https://github.com/privy-io/ruby-sdk-private/commit/43a3cf38e5300f30e603b62a3f107e832d204e67))
+* **api:** api update ([90a43ad](https://github.com/privy-io/ruby-sdk-private/commit/90a43ad4348e8d467e4c37b5ed214d08f549a653))
+* **api:** api update ([bbe5045](https://github.com/privy-io/ruby-sdk-private/commit/bbe5045ac5fcff6e87beceeefe4e97674eef24f4))
+* **api:** api update ([c09d2b7](https://github.com/privy-io/ruby-sdk-private/commit/c09d2b74e909a2a9fa5c9ce740e6c8580d0f46a4))
+* **api:** api update ([d2ee99f](https://github.com/privy-io/ruby-sdk-private/commit/d2ee99fb93c75bdf7b0afb02ace16464fb400a2f))
+
+
+### Bug Fixes
+
+* **intents:** wrap update_condition_set_item with request expiry ([#46](https://github.com/privy-io/ruby-sdk-private/issues/46)) ([7fcd8d4](https://github.com/privy-io/ruby-sdk-private/commit/7fcd8d4af6723bae6c4ca0716515c66ff909e28f))
+
+
+### Chores
+
+* **ci:** remove stainless-sdks repo logic ([#45](https://github.com/privy-io/ruby-sdk-private/issues/45)) ([d8b3a3b](https://github.com/privy-io/ruby-sdk-private/commit/d8b3a3b47161e573d6eca3837c5134af374ac1c7))
+
 ## [0.9.0](https://github.com/privy-io/ruby-sdk-private/compare/v0.8.0...v0.9.0) (2026-11-20)
 
 
